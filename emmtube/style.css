@@ -155,6 +155,28 @@ body.nav-collapsed main { margin-left: 0; }
 .shelf-head .sub { font: 12px var(--mono); color: var(--fg-3); }
 .shelf-head a.more { margin-left: auto; font: 500 11.5px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--accent); padding-bottom: 2px; }
 .shelf-head a.more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.shelf-head h2 a:hover { color: var(--accent); }
+.shelf-tools { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.shelf-count { font: 400 11.5px var(--mono); color: var(--fg-3); }
+.shelf-plus-btn, .shelf-step-btn {
+  width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: transparent; color: var(--fg);
+  font: 600 16px/1 var(--mono); transition: border-color .12s, background .12s, color .12s;
+}
+.shelf-plus-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.shelf-step-btn { color: var(--fg-2); }
+.shelf-step-btn:hover { border-color: var(--fg); color: var(--fg); }
+.shelf-more-row { margin-top: 22px; max-width: 1120px; display: flex; justify-content: flex-start; }
+.shelf-plus-wide {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 7px 14px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: transparent; color: var(--fg-2);
+  font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em;
+  transition: border-color .12s, color .12s, background .12s;
+}
+.shelf-plus-wide .plus-glyph { font-size: 16px; line-height: 1; color: var(--accent); font-weight: 600; }
+.shelf-plus-wide .shelf-rem { color: var(--fg-3); font-weight: 400; text-transform: none; letter-spacing: 0; }
+.shelf-plus-wide:hover { border-color: var(--accent); color: var(--fg); background: var(--panel); }
 /* At most 3 columns: each column is at least a third of the row. */
 .grid { --gx: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(max(240px, calc((100% - 2 * var(--gx)) / 3)), 1fr)); gap: 48px var(--gx); max-width: 1120px; }
 .empty { color: var(--fg-2); padding: 48px 0; text-align: center; font: 13px var(--mono); }

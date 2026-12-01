@@ -43,53 +43,76 @@ const Views = (() => {
     return out;
   }
 
-  /* ======================== CLEAN HOME SHELVES ======================== */
-  function homeShelves(vis, seen) {
+  /* ======================== CATEGORY HOME SHELVES (+ TO EXPAND) ======================== */
+  const CAT_STEP = 3;
+  const catShown = new Map();     // topic slug -> count shown
+  let catCache = new Map();       // topic slug -> { topic, ordered }
+
+  function strHash(s) {
+    let h = 0;
+    for (const c of String(s || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    return h;
+  }
+
+  function renderCatShelf(slug) {
+    const entry = catCache.get(slug);
+    if (!entry || !entry.ordered.length) return "";
+    const { topic, ordered } = entry;
+    const live = ordered.filter(v => !isHidden(v));
+    if (!live.length) return "";
+    const count = Math.min(live.length, catShown.get(slug) || CAT_STEP);
+    const slice = live.slice(0, count);
+    const rem = live.length - slice.length;
+
+    return `<section class="shelf shelf-cat" data-cat="${esc(slug)}">
+      <div class="shelf-head">
+        <h2><a href="#/t/${esc(slug)}">${esc(topic.name)}</a></h2>
+        ${topic.description ? `<span class="sub">${esc(topic.description)}</span>` : ""}
+        <span class="shelf-tools">
+          <span class="shelf-count">${slice.length} / ${live.length}</span>
+          ${slice.length > CAT_STEP ? `<button class="shelf-step-btn" data-views-act="cat-less" data-cat="${esc(slug)}" title="Collapse to ${CAT_STEP}" aria-label="Show fewer in ${esc(topic.name)}">−</button>` : ""}
+          ${rem > 0 ? `<button class="shelf-plus-btn" data-views-act="cat-more" data-cat="${esc(slug)}" title="Show ${Math.min(CAT_STEP, rem)} more in ${esc(topic.name)}" aria-label="Show more in ${esc(topic.name)}">+</button>` : ""}
+        </span>
+      </div>
+      ${grid(slice)}
+      ${rem > 0 ? `<div class="shelf-more-row">
+        <button class="shelf-plus-wide" data-views-act="cat-more" data-cat="${esc(slug)}">
+          <span class="plus-glyph">+</span> More ${esc(topic.name)} <span class="shelf-rem">(${rem} more)</span>
+        </button>
+      </div>` : ""}
+    </section>`;
+  }
+
+  function homeShelves(vis, seen, areaSlug = "") {
     if (!vis.length) return `<div class="empty">Nothing left to watch here.</div>`;
-    const r = rng(daySeed() * 23 + 3);
-    const unwatchedFirst = [...vis].sort((a, b) => (seen.has(a.id) ? 1 : 0) - (seen.has(b.id) ? 1 : 0));
+    const areas = areaSlug && S.areas.get(areaSlug) ? [S.areas.get(areaSlug)] : (S.site.areas || []);
+    const topics = areas.flatMap(a => a.topics || []);
 
-    // Bucket every video into one of 4 human, zero-jargon shelves (no duplicates)
-    const buckets = { eye: [], people: [], minds: [], strange: [] };
-    for (const v of unwatchedFirst) {
-      const fmt = (v.format || "").toLowerCase();
-      const lang = (v.language || "").toLowerCase();
-      const isStrange = v.register === "uncanny" || (v.edge || 0) >= 0.65 || (v.topics || []).includes("dark-uncanny-wtf");
-      const isMind = v.register === "lucid" || /lecture|seminar|talk|debate|essay|demo/.test(fmt) || (v.focus || 0) >= 0.65;
-      const isEye = v.medium_mode === "sensory" || v.medium_mode === "nonhuman" || lang.includes("no dialogue") || /process|climbing|performance|deep-sea/.test(fmt);
-
-      if (isStrange && !isMind) buckets.strange.push(v);
-      else if (isMind) buckets.minds.push(v);
-      else if (isEye) buckets.eye.push(v);
-      else buckets.people.push(v);
-    }
-
+    catCache = new Map();
+    const usedInTopRow = new Set();
     let html = "";
-    if (buckets.eye.length) {
-      html += shelf("Eye & ear", spread(buckets.eye, r), {
-        sub: "Craft, body, sound, movement, non-human life — minimal explaining",
-        more: "#/index?sort=rarest",
-      });
+
+    for (const t of topics) {
+      const matching = vis.filter(v => (v.topics || []).includes(t.slug));
+      if (!matching.length) continue;
+
+      const r = rng(daySeed() * 31 + (strHash(t.slug) % 997));
+      const unwatched = spread(matching.filter(v => !seen.has(v.id)), r);
+      const watchedList = spread(matching.filter(v => seen.has(v.id)), r);
+      const base = [...unwatched, ...watchedList];
+
+      // Keep the initial 3 cards per category fresh (no duplicates across top rows when possible),
+      // while keeping every video in the category available as the user presses +.
+      const fresh = base.filter(v => !usedInTopRow.has(v.id));
+      const dupes = base.filter(v => usedInTopRow.has(v.id));
+      const ordered = [...fresh, ...dupes];
+      for (const v of ordered.slice(0, CAT_STEP)) usedInTopRow.add(v.id);
+
+      catCache.set(t.slug, { topic: t, ordered });
+      html += renderCatShelf(t.slug);
     }
-    if (buckets.people.length) {
-      html += shelf("People, unfiltered", spread(buckets.people, r), {
-        sub: "Real humans on camera without narration or moralizing",
-        more: "#/index?sort=year",
-      });
-    }
-    if (buckets.minds.length) {
-      html += shelf("Minds at work", spread(buckets.minds, r), {
-        sub: "Researchers, builders, and thinkers inside their actual subject",
-        more: "#/index?sort=long",
-      });
-    }
-    if (buckets.strange.length) {
-      html += shelf("Strange objects", spread(buckets.strange, r), {
-        sub: "Uncanny, deadpan, surreal, or unclassifiable corners of the archive",
-        more: "#/channel",
-      });
-    }
-    return html;
+
+    return html || `<div class="empty">Nothing left to watch here.</div>`;
   }
 
   /* ======================== PRINTED INDEX (#/index) ======================== */
@@ -316,8 +339,18 @@ const Views = (() => {
   document.addEventListener("click", e => {
     const btn = e.target.closest && e.target.closest("[data-views-act]");
     if (!btn) return;
-    if (btn.dataset.viewsAct === "zap") zapNext(true);
-    else if (btn.dataset.viewsAct === "chan-reveal") { chanReveal = !chanReveal; render(); }
+    const act = btn.dataset.viewsAct;
+    if (act === "zap") zapNext(true);
+    else if (act === "chan-reveal") { chanReveal = !chanReveal; render(); }
+    else if (act === "cat-more" || act === "cat-less") {
+      e.preventDefault();
+      const slug = btn.dataset.cat;
+      if (!slug || !catCache.has(slug)) return;
+      const cur = catShown.get(slug) || CAT_STEP;
+      catShown.set(slug, act === "cat-more" ? cur + CAT_STEP : CAT_STEP);
+      const sec = document.querySelector(`.shelf-cat[data-cat="${CSS.escape(slug)}"]`);
+      if (sec) sec.outerHTML = renderCatShelf(slug);
+    }
   });
 
   document.addEventListener("keydown", e => {

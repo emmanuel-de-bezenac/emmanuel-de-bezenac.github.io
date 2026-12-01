@@ -719,7 +719,9 @@ function viewHome(q) {
     const vis = settings.hideWatched ? pool.filter(v => !seen.has(v.id)) : pool;
     let html = placeholderBanner() + chips + compassSection(vis, seen);
     if (area) {
-      html += shelf(area.name, vis, { sub: area.description || "" });
+      html += window.Views
+        ? Views.homeShelves(vis, seen, area.slug)
+        : shelf(area.name, vis, { sub: area.description || "" });
       return html;
     }
     html += continueWatchingSection();
