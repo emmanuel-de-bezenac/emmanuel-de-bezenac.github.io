@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmmTube</title>
+  <meta name="description" content="YouTube videos recommended in Hacker News comments, rebuilt locally.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23cc4b2c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='white'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="views.css">
+  <script>
+    // Apply the saved theme before first paint.
+    try { var t = JSON.parse(localStorage.getItem("ht.settings") || "{}").theme; if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menu-btn" aria-label="Toggle menu" title="Menu">
+      <svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="logo" href="#/" aria-label="Home">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg></span>
+      <span class="logo-text">Emm<b>Tube</b></span>
+    </a>
+    <form class="search" id="search-form" role="search">
+      <input id="search-input" type="search" placeholder="Search  ( / )" autocomplete="off" aria-label="Search videos">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+    <button class="icon-btn" id="theme-btn" aria-label="Switch light/dark" title="Switch light/dark (t)">◐</button>
+    <button class="icon-btn" id="help-btn" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>
+  </header>
+
+  <nav class="sidebar" id="sidebar" aria-label="Main">
+    <a href="#/" data-nav="home"><span class="ico">⌂</span>Home</a>
+    <a href="#/channel" data-nav="channel"><span class="ico">▸</span>Channel</a>
+    <a href="#/index" data-nav="index"><span class="ico">≡</span>Index</a>
+    <a href="#/topics" data-nav="topics"><span class="ico">▦</span>Topics</a>
+    <a href="#/longs" data-nav="longs"><span class="ico">◷</span>Longs</a>
+    <hr>
+    <div class="nav-label">You</div>
+    <a href="#/liked" data-nav="liked"><span class="ico">♥</span>Liked</a>
+    <a href="#/history" data-nav="history"><span class="ico">↺</span>History</a>
+    <a href="#/later" data-nav="later"><span class="ico">⏱</span>Watch later</a>
+    <a href="#/journal" data-nav="journal"><span class="ico">✦</span>Journal</a>
+    <a href="#/feedback" data-nav="feedback"><span class="ico">✎</span>Feedback</a>
+    <hr>
+    <div class="nav-label">Areas</div>
+    <div id="nav-areas"></div>
+    <hr>
+    <a href="#/settings" data-nav="settings"><span class="ico">⚙</span>Settings</a>
+    <a href="#/about" data-nav="about"><span class="ico">ℹ</span>About</a>
+  </nav>
+  <div class="scrim" id="scrim"></div>
+
+  <main id="main" tabindex="-1"><div class="loading">Loading…</div></main>
+
+  <dialog id="help">
+    <h2>Keyboard shortcuts</h2>
+    <table>
+      <tr><td><kbd>/</kbd></td><td>Search</td></tr>
+      <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>Next / previous video</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>Open selected video</td></tr>
+      <tr><td><kbd>l</kbd></td><td>Like selected or current video</td></tr>
+      <tr><td><kbd>w</kbd></td><td>Watch later</td></tr>
+      <tr><td><kbd>d</kbd></td><td>Dislike (hides the video)</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>Rate selected or current video</td></tr>
+      <tr><td><kbd>c</kbd></td><td>Write a note (video page); <kbd>⌘</kbd>+<kbd>Enter</kbd> saves</td></tr>
+      <tr><td><kbd>g</kbd> <kbd>h</kbd></td><td>Go home</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Close / leave search box</td></tr>
+      <tr><td><kbd>t</kbd></td><td>Switch light/dark</td></tr>
+      <tr><td><kbd>i</kbd></td><td>Back to the video playing in the mini window</td></tr>
+      <tr><td><kbd>?</kbd></td><td>This help</td></tr>
+    </table>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="views.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
