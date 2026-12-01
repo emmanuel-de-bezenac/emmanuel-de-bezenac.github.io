@@ -51,6 +51,20 @@ const Player = (() => {
   function inProgress() {
     return Object.entries(pos).filter(([, p]) => !p.done && p.t > 5).sort((a, b) => b[1].at - a[1].at).map(([id, p]) => ({ id, ...p }));
   }
+  function markDone(id, d = 0) {
+    if (!id) return;
+    const all = readAll();
+    all[id] = { t: 0, d: d || (all[id] && all[id].d) || 0, done: 1, at: Date.now() };
+    pos = all;
+    try { localStorage.setItem(POS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
+  function clearProgress(id) {
+    if (!id) return;
+    const all = readAll();
+    delete all[id];
+    pos = all;
+    try { localStorage.setItem(POS_KEY, JSON.stringify(all)); } catch (e) {}
+  }
 
   /* ---------- host element ---------- */
   function ensureHost() {
@@ -112,10 +126,11 @@ const Player = (() => {
     clearInterval(pollTimer);
   }
 
-  function load(v) {
+  function load(v, startSec = 0) {
     destroy();
     ensureHost();
-    const id = v.id, sid = v.source_id || v.id, plat = platformOf(v), start = resumeAt(id);
+    const id = v.id, sid = v.source_id || v.id, plat = platformOf(v);
+    const start = startSec > 0 ? Math.floor(startSec) : resumeAt(id);
     cur = { v, kind: "iframe" };
     titleEl.textContent = v.title;
     titleEl.href = "#/v/" + id;
@@ -135,6 +150,7 @@ const Player = (() => {
             onStateChange: e => {
               // 2 = paused, 0 = ended
               if (e.data === 2 || e.data === 0) saveNow();
+              if (e.data === 0 && window.onPlayerEnded) window.onPlayerEnded(id);
             },
           },
         });
@@ -152,9 +168,9 @@ const Player = (() => {
       if (el) {
         el.addEventListener("loadedmetadata", () => { if (start && start < el.duration) el.currentTime = start; }, { once: true });
         el.addEventListener("pause", saveNow);
-        el.addEventListener("ended", saveNow);
+        el.addEventListener("ended", () => { saveNow(); if (window.onPlayerEnded) window.onPlayerEnded(id); });
       }
-    } else if (plat === "vimeo" && !v.embed_url) {
+    } else if (plat === "vimeo") {
       cur.kind = "vimeo";
       cur.vimeoTime = start;
       const src = `https://player.vimeo.com/video/${encodeURIComponent(sid)}?dnt=1${start ? `#t=${Math.floor(start)}s` : ""}`;
@@ -163,8 +179,41 @@ const Player = (() => {
     } else {
       media.innerHTML = embedHtml(v);  // archive.org, ARTE, media.ccc.de, ...: plays, not tracked
     }
-    if (start) toast(`Resuming at ${fmtDuration(Math.floor(start))}`);
+    if (start && !startSec) toast(`Resuming at ${fmtDuration(Math.floor(start))}`);
     pollTimer = setInterval(poll, 2000);
+  }
+
+  function currentTime() {
+    if (!cur) return 0;
+    try {
+      if (cur.kind === "yt" && cur.yt && cur.yt.getCurrentTime) return Math.floor(cur.yt.getCurrentTime() || 0);
+      if (cur.kind === "video" && cur.el) return Math.floor(cur.el.currentTime || 0);
+      if (cur.kind === "vimeo" && cur.vimeoTime) return Math.floor(cur.vimeoTime || 0);
+    } catch (e) {}
+    return 0;
+  }
+
+  function seek(sec) {
+    const t = Math.max(0, Math.floor(Number(sec) || 0));
+    if (!cur) return false;
+    try {
+      if (cur.kind === "yt" && cur.yt && cur.yt.seekTo) {
+        cur.yt.seekTo(t, true);
+        if (cur.yt.playVideo) cur.yt.playVideo();
+        return true;
+      }
+      if (cur.kind === "video" && cur.el) {
+        cur.el.currentTime = t;
+        cur.el.play().catch(() => {});
+        return true;
+      }
+      if (cur.kind === "vimeo" && cur.el && cur.el.contentWindow) {
+        cur.el.contentWindow.postMessage(JSON.stringify({ method: "setCurrentTime", value: t }), "https://player.vimeo.com");
+        cur.el.contentWindow.postMessage(JSON.stringify({ method: "play" }), "https://player.vimeo.com");
+        return true;
+      }
+    } catch (e) {}
+    return false;
   }
 
   /* ---------- tracking ---------- */
@@ -199,6 +248,7 @@ const Player = (() => {
       if (Math.floor(d.data.seconds) % 5 === 0) savePos(cur.v.id, d.data.seconds, d.data.duration);
     } else if (d.event === "pause" || d.event === "ended") {
       saveNow();
+      if (d.event === "ended" && cur && window.onPlayerEnded) window.onPlayerEnded(cur.v.id);
     }
   }
 
@@ -228,8 +278,8 @@ const Player = (() => {
   }
   function close() { destroy(); hide(); }
 
-  /** Called by app.js after every page render. `v` is the video of a video page, else null. */
-  function afterRender(v) {
+  /** Called by app.js after every page render. `v` is the video to dock, else null. */
+  function afterRender(v, startSec = 0) {
     if (slotObserver) { slotObserver.disconnect(); slotObserver = null; }
     const slot = document.getElementById("player-slot");
     if (v && slot) {
@@ -237,7 +287,8 @@ const Player = (() => {
         slot.innerHTML = embedHtml(v);  // nothing to play here; keep any other video in the mini window
         return cur ? mini() : hide();
       }
-      if (!cur || cur.v.id !== v.id) load(v);
+      if (!cur || cur.v.id !== v.id) load(v, startSec);
+      else if (startSec > 0) seek(startSec);
       dock();
       slotObserver = new ResizeObserver(() => { if (mode === "docked") dock(); });
       slotObserver.observe(slot);
@@ -249,6 +300,6 @@ const Player = (() => {
     }
   }
 
-  return { afterRender, progress, inProgress, close, currentId: () => (cur ? cur.v.id : null) };
+  return { afterRender, progress, inProgress, markDone, clearProgress, seek, currentTime, dock, close, currentId: () => (cur ? cur.v.id : null) };
 })();
 window.Player = Player;  // top-level const is not a window property; app.js checks window.Player

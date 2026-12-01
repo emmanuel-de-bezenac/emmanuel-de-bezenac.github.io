@@ -12,7 +12,8 @@
 .idx-bar a { color: var(--fg-2); text-decoration: none; padding-bottom: 2px; }
 .idx-bar a:hover { color: var(--fg); }
 .idx-bar a.active { color: var(--fg); border-bottom: 2px solid var(--accent); }
-.idx-bar .idx-sep { margin-left: auto; color: var(--fg-3); font-weight: 400; }
+.idx-bar .idx-sep { color: var(--fg-3); font-weight: 400; }
+.idx-bar .idx-sep:first-of-type { margin-left: auto; }
 
 .idx-list { display: flex; flex-direction: column; }
 .idx-row {

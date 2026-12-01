@@ -98,11 +98,18 @@ const Views = (() => {
     const seen = watched();
     const sort = q.sort || "year";
     const langFilter = q.lang || "";
+    const platFilter = q.plat || "";
+
+    const years = pool.map(yearNum).filter(y => y > 1900 && y < 2100);
+    const minYr = years.length ? Math.min(...years) : 1920;
+    const maxYr = years.length ? Math.max(...years) : 2026;
 
     let items = [...pool];
     if (langFilter === "fr") items = items.filter(v => /\bFR\b/i.test(v.language || ""));
-    else if (langFilter === "silent") items = items.filter(v => /no dialogue|silent/i.test(v.language || ""));
-    else if (langFilter === "other") items = items.filter(v => v.language && !/^EN$/i.test(v.language) && !/\bFR\b/i.test(v.language) && !/no dialogue|silent/i.test(v.language));
+    else if (langFilter === "silent") items = items.filter(v => /no dialogue|silent|instrumental/i.test(v.language || ""));
+    else if (langFilter === "other") items = items.filter(v => v.language && !/^EN$/i.test(v.language) && !/\bFR\b/i.test(v.language) && !/no dialogue|silent|instrumental/i.test(v.language));
+
+    if (platFilter) items = items.filter(v => platformOf(v) === platFilter);
 
     if (sort === "year") items.sort((a, b) => yearNum(a) - yearNum(b));
     else if (sort === "newest") items.sort((a, b) => yearNum(b) - yearNum(a));
@@ -110,26 +117,35 @@ const Views = (() => {
     else if (sort === "short") items.sort((a, b) => (a.duration || 99999) - (b.duration || 99999));
     else if (sort === "long") items.sort((a, b) => (b.duration || 0) - (a.duration || 0));
 
-    const mkLink = (s, l) => {
-      const p = new URLSearchParams();
-      if (s) p.set("sort", s);
-      if (l) p.set("lang", l);
-      return "#/index?" + p.toString();
+    const mkLink = (s, l, p) => {
+      const sp = new URLSearchParams();
+      if (s) sp.set("sort", s);
+      if (l) sp.set("lang", l);
+      if (p) sp.set("plat", p);
+      return "#/index?" + sp.toString();
     };
     const sortLinks = [
-      ["year", "1928→2026"],
+      ["year", `${minYr}→${maxYr}`],
       ["newest", "Newest"],
       ["rarest", "Rarest"],
       ["short", "Shortest"],
       ["long", "Longest"],
-    ].map(([k, lbl]) => `<a href="${mkLink(k, langFilter)}" class="${sort === k ? "active" : ""}">${lbl}</a>`).join("");
+    ].map(([k, lbl]) => `<a href="${mkLink(k, langFilter, platFilter)}" class="${sort === k ? "active" : ""}">${lbl}</a>`).join("");
 
     const langLinks = [
       ["", "All"],
       ["fr", "FR"],
       ["silent", "Wordless"],
       ["other", "World"],
-    ].map(([k, lbl]) => `<a href="${mkLink(sort, k)}" class="${langFilter === k ? "active" : ""}">${lbl}</a>`).join("");
+    ].map(([k, lbl]) => `<a href="${mkLink(sort, k, platFilter)}" class="${langFilter === k ? "active" : ""}">${lbl}</a>`).join("");
+
+    const platLinks = [
+      ["", "All hosts"],
+      ["youtube", "YouTube"],
+      ["vimeo", "Vimeo"],
+      ["ccc", "CCC"],
+      ["archive", "Archive"],
+    ].map(([k, lbl]) => `<a href="${mkLink(sort, langFilter, k)}" class="${platFilter === k ? "active" : ""}">${lbl}</a>`).join("");
 
     const rows = items.map(v => {
       const src = v.platform && v.platform !== "youtube" ? platformLabel(v) : (v.views != null ? fmtViews(v.views) : "YouTube");
@@ -147,7 +163,7 @@ const Views = (() => {
         <h1>Index</h1>
         <div class="sub">${items.length} free films · scan fast, hover for frame</div>
       </div>
-      <div class="idx-bar">${sortLinks}<span class="idx-sep">·</span>${langLinks}</div>
+      <div class="idx-bar">${sortLinks}<span class="idx-sep">·</span>${langLinks}<span class="idx-sep">·</span>${platLinks}</div>
       <div class="idx-list">${rows || `<div class="empty">Nothing matches.</div>`}</div>
       <div class="idx-preview" id="idx-preview"><img alt=""><div class="idx-preview-cap"></div></div>`;
   }
@@ -172,6 +188,13 @@ const Views = (() => {
     }
   }
 
+  function activeVideo() {
+    if (parseHash().parts[0] !== "channel") return null;
+    const pool = visiblePool();
+    ensureChanQueue(pool);
+    return S.byId.get(chanQueue[chanPos]) || null;
+  }
+
   function viewChannel() {
     const pool = visiblePool();
     ensureChanQueue(pool);
@@ -188,14 +211,14 @@ const Views = (() => {
           <a class="btn" href="#/v/${esc(v.id)}">Open full page ↗</a>
         </div>
       </div>
-      <div class="chan-stage">${embedHtml(v)}</div>
+      <div class="chan-stage player" id="player-slot"></div>
       <div class="chan-foot">
         ${chanReveal
           ? `<div><h1>${esc(v.title)}</h1><div class="sub">${esc(v.channel)}${meta ? ` · ${esc(meta)}` : ""}</div></div>`
           : `<div class="chan-blind-note">${esc(v.hypothesis || v.why || "Watch 20 seconds before deciding.")}</div>`}
         <div class="chan-controls">
-          <button class="btn${inList("liked", v.id) ? " on" : ""}" data-act="like" data-id="${esc(v.id)}">♥ Like</button>
-          <button class="btn${inList("later", v.id) ? " on" : ""}" data-act="later" data-id="${esc(v.id)}">⏱ Later</button>
+          <button class="btn${inList("liked", v.id) ? " on" : ""}" data-act="like" data-id="${esc(v.id)}">♥ ${inList("liked", v.id) ? "Liked" : "Like"}</button>
+          <button class="btn${inList("later", v.id) ? " on" : ""}" data-act="later" data-id="${esc(v.id)}">⏱ ${inList("later", v.id) ? "Saved" : "Later"}</button>
           <button class="btn" data-act="dislike" data-id="${esc(v.id)}">✕ Skip</button>
         </div>
       </div>
@@ -213,6 +236,7 @@ const Views = (() => {
         <span class="pair-idx">${String(i + 1).padStart(2, "0")}</span>
         <h2>${esc(p.title)}</h2>
         <span class="pair-thesis">${esc(p.thesis)}</span>
+        <button class="btn" data-act="play-queue" data-ids="${esc(p.vids.map(v => v.id).join(","))}" data-label="Double feature: ${esc(p.title)}">▶ Play both</button>
       </div>
       <div class="pairing-grid">${p.vids.map(v => card(v)).join("")}</div>
     </section>`).join("");
@@ -232,14 +256,30 @@ const Views = (() => {
     }
   }
 
-  function zapNext() {
+  function zapNext(recordPass = true) {
     if (!chanQueue.length) return;
+    const prevId = chanQueue[chanPos];
+    if (recordPass && prevId && typeof record === "function") {
+      record("pass", prevId, { source: "channel" });
+    }
     chanPos = (chanPos + 1) % chanQueue.length;
     chanReveal = false;
     render();
   }
 
-  // Hover thumbnail preview on #/index
+  function onDislike(id) {
+    if (parseHash().parts[0] !== "channel") return false;
+    const idx = chanQueue.indexOf(id);
+    if (idx !== -1) {
+      chanQueue.splice(idx, 1);
+      if (chanPos >= chanQueue.length) chanPos = 0;
+    }
+    chanReveal = false;
+    render();
+    return true;
+  }
+
+  // Hover thumbnail preview on #/index (with local fallback for non-YouTube hosts)
   document.addEventListener("mouseover", e => {
     const row = e.target.closest && e.target.closest(".idx-row");
     const box = $("#idx-preview");
@@ -247,7 +287,22 @@ const Views = (() => {
     if (!row) { box.classList.remove("show"); return; }
     const v = S.byId.get(row.dataset.idxId);
     if (!v) return;
-    box.querySelector("img").src = thumbUrl(v);
+    const img = box.querySelector("img");
+    img.style.visibility = "visible";
+    delete img.dataset.local;
+    img.onerror = () => {
+      if (platformOf(v) === "youtube") {
+        img.onerror = null;
+        img.src = `https://i.ytimg.com/vi/${encodeURIComponent(v.source_id || v.id)}/hqdefault.jpg`;
+      } else if (!img.dataset.local) {
+        img.dataset.local = "1";
+        img.src = `data/thumbs/${encodeURIComponent(v.id)}.jpg`;
+      } else {
+        img.onerror = null;
+        img.style.visibility = "hidden";
+      }
+    };
+    img.src = thumbUrl(v);
     box.querySelector(".idx-preview-cap").textContent = v.why || v.summary || "";
     box.classList.add("show");
   });
@@ -261,7 +316,7 @@ const Views = (() => {
   document.addEventListener("click", e => {
     const btn = e.target.closest && e.target.closest("[data-views-act]");
     if (!btn) return;
-    if (btn.dataset.viewsAct === "zap") zapNext();
+    if (btn.dataset.viewsAct === "zap") zapNext(true);
     else if (btn.dataset.viewsAct === "chan-reveal") { chanReveal = !chanReveal; render(); }
   });
 
@@ -269,10 +324,10 @@ const Views = (() => {
     if (/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === "n" && parseHash().parts[0] === "channel") {
       e.preventDefault();
-      zapNext();
+      zapNext(true);
     }
   });
 
-  return { homeShelves, route };
+  return { homeShelves, route, activeVideo, onDislike };
 })();
 window.Views = Views;

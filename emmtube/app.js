@@ -18,6 +18,8 @@ const UI = {
   compassReg: "any",       // any | play | awe | ache | uncanny | lucid
   tonightIdx: 0,
   pairingIdx: null,        // seeded once per day
+  queue: null,             // { ids: string[], label: string } | null
+  theater: false,
 };
 
 /* ---------------- storage (per browser, never required) ---------------- */
@@ -66,6 +68,8 @@ function fold() {
       case "later": FB.later.set(v, t); break;
       case "unlater": FB.later.delete(v); break;
       case "open": FB.history.set(v, t); break;
+      case "mark_watched": if (v) FB.history.set(v, t); break;
+      case "mark_unwatched": if (v) FB.history.delete(v); break;
       case "clear_history": FB.history.clear(); break;
       case "rate": if (e.value > 0) FB.rating.set(v, { value: e.value, t }); else FB.rating.delete(v); break;
       case "comment": FB.comments.set(v, [...(FB.comments.get(v) || []), { id: e.id, text: e.text, t }]); break;
@@ -209,6 +213,12 @@ function fmtDuration(s) {
   const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
   return h ? `${h}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}` : `${m}:${String(sec).padStart(2, "0")}`;
 }
+function linkifyTimestamps(text, vid) {
+  return esc(text).replace(/\b(?:(\d{1,2}):)?([0-5]?\d):([0-5]\d)\b/g, (match, h, m, s) => {
+    const secs = (h ? +h * 3600 : 0) + (+m * 60) + (+s);
+    return `<button type="button" class="ts-link" data-seek="${secs}" data-vid="${esc(vid)}" title="Jump to ${match}">${match}</button>`;
+  });
+}
 function fmtViews(n) {
   if (n == null) return "";
   if (n >= 1e9) return (n / 1e9).toFixed(1).replace(/\.0$/, "") + "B views";
@@ -313,6 +323,11 @@ async function loadSite() {
 }
 async function loadDetails(id) {
   if (S.details.has(id)) return S.details.get(id);
+  if (S.site?.mode === "curated" && !(S.site?.stats?.mentions > 0)) {
+    const empty = { mentions: [], related: [] };
+    S.details.set(id, empty);
+    return empty;
+  }
   try {
     const res = await fetch(`data/v/${encodeURIComponent(id)}.json`);
     const d = res.ok ? await res.json() : { mentions: [], related: [] };
@@ -437,15 +452,37 @@ const SORTS = {
   long: ["Longest", (a, b) => (b.duration || 0) - (a.duration || 0)],
   short: ["Shortest", (a, b) => (a.duration ?? Infinity) - (b.duration ?? Infinity)],
 };
+const CURATED_SORTS = {
+  score: ["Curated order", (a, b) => b.score - a.score],
+  newest: ["Newest", (a, b) => (b.published || "").localeCompare(a.published || "")],
+  oldest: ["Oldest", (a, b) => (a.published || "9999").localeCompare(b.published || "9999")],
+  views_asc: ["Least viewed", (a, b) => (a.views ?? Infinity) - (b.views ?? Infinity)],
+  short: ["Shortest", (a, b) => (a.duration ?? Infinity) - (b.duration ?? Infinity)],
+  long: ["Longest", (a, b) => (b.duration || 0) - (a.duration || 0)],
+};
+const PLATFORMS = { any: "All hosts", youtube: "YouTube", vimeo: "Vimeo", ccc: "media.ccc.de", archive: "Internet Archive" };
+const MOODS = { any: "Any mood", play: "Play", awe: "Awe", ache: "Ache", uncanny: "Uncanny", lucid: "Lucid" };
 const WINDOWS = { any: ["Any time", Infinity], "1y": ["Recommended in the last year", 12], "3y": ["… last 3 years", 36], "5y": ["… last 5 years", 60] };
 const LENGTHS = { any: ["Any length", 0, Infinity], short: ["Under 20 min", 0, 1200], mid: ["20-60 min", 1200, 3600], long: ["Over 1 hour", 3600, Infinity] };
 
 function sortControls(q) {
-  const opt = (obj, key, cur) => Object.entries(obj).filter(([k]) => k !== "none" || cur === "none").map(([k, v]) => `<option value="${k}"${k === cur ? " selected" : ""}>${esc(v[0])}</option>`).join("");
+  const opt = (obj, cur) => Object.entries(obj).filter(([k]) => k !== "none" || cur === "none").map(([k, v]) => `<option value="${esc(k)}"${k === cur ? " selected" : ""}>${esc(Array.isArray(v) ? v[0] : v)}</option>`).join("");
+  if (S.site?.mode === "curated") {
+    const sortMap = q.sort === "none" ? { none: SORTS.none, ...CURATED_SORTS } : CURATED_SORTS;
+    const batches = [...new Set((S.site.videos || []).map(v => v.batch).filter(Boolean))];
+    const batchObj = { any: "All batches", ...Object.fromEntries(batches.map(b => [b, b])) };
+    return `<div class="controls">
+      <select data-q="sort" aria-label="Sort">${opt(sortMap, q.sort || "score")}</select>
+      <select data-q="plat" aria-label="Platform">${opt(PLATFORMS, q.plat || "any")}</select>
+      <select data-q="reg" aria-label="Mood">${opt(MOODS, q.reg || "any")}</select>
+      ${batches.length > 1 ? `<select data-q="batch" aria-label="Batch">${opt(batchObj, q.batch || "any")}</select>` : ""}
+      <select data-q="len" aria-label="Length">${opt(LENGTHS, q.len || "any")}</select>
+    </div>`;
+  }
   return `<div class="controls">
-    <select data-q="sort" aria-label="Sort">${opt(SORTS, "sort", q.sort || "score")}</select>
-    <select data-q="when" aria-label="Recommended within">${opt(WINDOWS, "when", q.when || "any")}</select>
-    <select data-q="len" aria-label="Length">${opt(LENGTHS, "len", q.len || "any")}</select>
+    <select data-q="sort" aria-label="Sort">${opt(SORTS, q.sort || "score")}</select>
+    <select data-q="when" aria-label="Recommended within">${opt(WINDOWS, q.when || "any")}</select>
+    <select data-q="len" aria-label="Length">${opt(LENGTHS, q.len || "any")}</select>
   </div>`;
 }
 function applyControls(list, q) {
@@ -453,12 +490,16 @@ function applyControls(list, q) {
   const len = LENGTHS[q.len || "any"] || LENGTHS.any;
   let out = list.filter(v => {
     if (win[1] !== Infinity && !(v.last_rec && monthsAgo(v.last_rec) <= win[1])) return false;
-    if (len[0] || len[2] !== Infinity) { if (v.duration == null) return false; if (v.duration < len[1] || v.duration >= len[2]) return false; }
+    if (len[1] > 0 || len[2] !== Infinity) { if (v.duration == null) return false; if (v.duration < len[1] || v.duration >= len[2]) return false; }
+    if (q.plat && q.plat !== "any" && platformOf(v) !== q.plat) return false;
+    if (q.reg && q.reg !== "any" && v.register !== q.reg) return false;
+    if (q.batch && q.batch !== "any" && v.batch !== q.batch) return false;
     return true;
   });
   if (settings.hideWatched) { const w = watched(); out = out.filter(v => !w.has(v.id)); }
   if (!q.showHidden) out = out.filter(v => !isHidden(v));
-  return out.sort((SORTS[q.sort] || SORTS.score)[1]);
+  const sortFn = (SORTS[q.sort] || CURATED_SORTS[q.sort] || SORTS.score)[1];
+  return out.sort(sortFn);
 }
 
 /* ---------------- curated recommendation engines ---------------- */
@@ -626,6 +667,21 @@ function tonightSection(pool, seen) {
     </div>
   </section>`;
 }
+function continueWatchingSection() {
+  if (!window.Player) return "";
+  const items = Player.inProgress()
+    .map(p => ({ p, v: S.byId.get(p.id) }))
+    .filter(x => x.v && !isHidden(x.v))
+    .slice(0, 3);
+  if (!items.length) return "";
+  return shelf("Continue watching", items.map(x => x.v), {
+    sub: "Pick up right where you paused",
+    why: v => {
+      const m = items.find(x => x.v.id === v.id);
+      return m ? `Resume at ${fmtDuration(Math.floor(m.p.t))}` : "";
+    },
+  });
+}
 function pairingSection(pool) {
   const valid = (S.site.pairings || [])
     .map(p => ({ ...p, vids: (p.ids || []).map(id => S.byId.get(id)).filter(v => v && !isHidden(v)) }))
@@ -638,7 +694,11 @@ function pairingSection(pool) {
       <span class="kicker">Double feature</span>
       <h2>${esc(p.title)}</h2>
       <span class="sub">${esc(p.thesis)}</span>
-      ${valid.length > 1 ? `<button class="more link-btn" data-act="next-pairing">Another pairing ↻</button>` : ""}
+      <span class="pairing-actions">
+        <button class="more link-btn" data-act="play-queue" data-ids="${esc(p.vids.map(v => v.id).join(","))}" data-label="Double feature: ${esc(p.title)}">▶ Play both</button>
+        ${valid.length > 1 ? `<button class="more link-btn" data-act="next-pairing">Another ↻</button>` : ""}
+        <a class="more" href="#/pairings">All ${valid.length} →</a>
+      </span>
     </div>
     <div class="pairing-grid">${p.vids.map(v => card(v)).join("")}</div>
   </section>`;
@@ -662,6 +722,7 @@ function viewHome(q) {
       html += shelf(area.name, vis, { sub: area.description || "" });
       return html;
     }
+    html += continueWatchingSection();
     html += tonightSection(vis, seen);
     html += pairingSection(vis);
     if (window.Views) {
@@ -813,23 +874,22 @@ function promptBox(v) {
   const others = [...savedMap.values()].filter(a => a.qid !== qid).sort((a, b) => (b.t || 0) - (a.t || 0));
   return `<section class="prompt-box" id="prompt-box" data-id="${esc(v.id)}" data-qid="${esc(qid)}" data-question="${esc(qText)}">
     <div class="prompt-head">
-      <span class="kicker">A question for you</span>
-      <button class="linkish" data-act="next-prompt" data-id="${esc(v.id)}">Another question ↻</button>
+      <p class="prompt-q">${esc(qText)}</p>
+      <button class="prompt-next" data-act="next-prompt" data-id="${esc(v.id)}" title="Another question" aria-label="Another question">↻</button>
     </div>
-    <p class="prompt-q">${esc(qText)}</p>
-    <textarea id="prompt-text" rows="2" placeholder="Say whatever comes to mind… saves automatically">${esc(cur ? cur.text : "")}</textarea>
+    <textarea id="prompt-text" rows="1" placeholder="Your answer" aria-label="Your answer">${esc(cur ? cur.text : "")}</textarea>
     <div class="prompt-foot">
-      <span class="prompt-status" id="prompt-status">${cur ? `Saved · ${esc(fmtTime(cur.t))}` : "Autosaves as you type"}</span>
-      <a class="linkish" href="#/journal">See all answers ↗</a>
+      <span class="prompt-status" id="prompt-status">${cur ? `Saved · ${esc(fmtTime(cur.t))}` : "Saves as you type"}</span>
+      <a href="#/journal">All answers</a>
     </div>
-    ${others.length ? `<div class="prompt-past"><div class="prompt-past-lbl">Earlier answers on this video</div>${others.map(a => `<div class="prompt-past-item"><div class="prompt-past-q">${esc(a.question)}</div><div class="prompt-past-a">${esc(a.text)}</div></div>`).join("")}</div>` : ""}
+    ${others.length ? `<div class="prompt-past">${others.map(a => `<div class="prompt-past-item"><div class="prompt-past-q">${esc(a.question)}</div><div class="prompt-past-a">${linkifyTimestamps(a.text, v.id)}</div></div>`).join("")}</div>` : ""}
   </section>`;
 }
 function viewJournal() {
   const items = allAnswersFlat();
   return `<div class="page-head">
       <h1>Journal</h1>
-      <div class="sub">${plural(items.length, "saved answer")} · saved automatically to <code>data/feedback.jsonl</code></div>
+      <div class="sub">${plural(items.length, "saved answer")} · ${FB.server ? "saved automatically to <code>data/feedback.jsonl</code>" : "saved automatically in this browser"}</div>
     </div>
     ${items.length ? `<div class="journal-list">${items.map(a => {
       const v = S.byId.get(a.video);
@@ -842,7 +902,7 @@ function viewJournal() {
           <span class="journal-when">${esc(fmtTime(a.t))}</span>
         </div>
         <div class="journal-q">${esc(a.question)}</div>
-        <div class="journal-a">${esc(a.text)}</div>
+        <div class="journal-a">${linkifyTimestamps(a.text, a.video)}</div>
       </article>`;
     }).join("")}</div>` : `<div class="empty">No answers yet. Open any video and answer the open-ended question below the player — it saves automatically here.</div>`}`;
 }
@@ -854,10 +914,10 @@ function feedbackPanel(id) {
     <div class="fb-row"><b>Your rating</b>${stars(id)}${FB.rating.has(id) ? `<button class="linkish" data-act="rate" data-value="0" data-id="${esc(id)}">clear</button>` : ""}</div>
     <div class="fb-row"><b>Tags</b><span class="tags">${TAGS.map(t => `<button class="chip small${tags.has(t) ? " active" : ""}" data-act="tag" data-value="${esc(t)}" data-id="${esc(id)}">${esc(t)}</button>`).join("")}</span></div>
     <form class="fb-comment" data-id="${esc(id)}">
-      <textarea id="fb-text" rows="2" placeholder="Note to yourself or to the recommender: why you liked it, what was missing, what you want more of… (c)"></textarea>
+      <textarea id="fb-text" rows="2" placeholder="Note to yourself or to the recommender — timestamps like 12:34 become clickable links (c)"></textarea>
       <button class="btn primary" type="submit">Save note</button>
     </form>
-    ${comments.length ? `<ul class="fb-notes">${comments.slice().reverse().map(c => `<li><span class="when">${esc(fmtTime(c.t))}</span> ${esc(c.text)} <button class="linkish" data-act="uncomment" data-value="${esc(c.id)}" data-id="${esc(id)}" title="Delete note">delete</button></li>`).join("")}</ul>` : ""}
+    ${comments.length ? `<ul class="fb-notes">${comments.slice().reverse().map(c => `<li><span class="when">${esc(fmtTime(c.t))}</span> ${linkifyTimestamps(c.text, id)} <button class="linkish" data-act="uncomment" data-value="${esc(c.id)}" data-id="${esc(id)}" title="Delete note">delete</button></li>`).join("")}</ul>` : ""}
     <div class="fb-where">${FB.server ? "Saved to data/feedback.jsonl" : "Saved in this browser"}</div>
   </section>`;
 }
@@ -866,7 +926,8 @@ function viewFeedback(q) {
     like: "♥ Liked", unlike: "Removed like", dislike: "✕ Disliked", undislike: "Removed dislike",
     later: "⏱ Saved", unlater: "Unsaved", rate: "★ Rated", comment: "✎ Note", uncomment: "Deleted note",
     answer: "✦ Answered", tag: "# Tagged", untag: "Removed tag", open: "▶ Opened", dwell: "◷ Stayed", peek: "◉ Peeked",
-    pass: "↷ Passed", compass: "⌖ Compass", mode: "◐ Mode", clear_history: "Cleared history",
+    pass: "↷ Passed", compass: "⌖ Compass", mode: "◐ Mode",
+    mark_watched: "✓ Marked watched", mark_unwatched: "Marked unwatched", clear_history: "Cleared history",
   };
   const showAll = q.opens === "1";
   const quietTypes = new Set(["open", "dwell", "peek", "pass", "compass", "mode"]);
@@ -898,7 +959,7 @@ function viewFeedback(q) {
         <div class="stat"><b>${totalPasses}</b><span>passed ("not tonight")</span></div>
         <div class="stat"><b>${totalPeeks}</b><span>hover peeks</span></div>
       </div>
-      ${(ra.notes.length || ra.warnings.length) ? `<ul class="reassess-list">${[...ra.notes, ...ra.warnings].map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="muted">Keep watching and reacting — patterns and blind-spot warnings will appear here and in <code>python3 pipeline/reflect.py</code>.</p>`}
+      ${(ra.notes.length || ra.warnings.length) ? `<ul class="reassess-list">${[...ra.notes, ...ra.warnings].map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : `<p class="muted">Keep watching and reacting — patterns and blind-spot warnings will appear here${FB.server ? " and in <code>python3 pipeline/reflect.py</code>" : ""}.</p>`}
     </section>
     ${rated.length ? `<h2 class="fb-h">Rated</h2><div class="side-list">${rated.map(([id, r]) => { const v = S.byId.get(id); return v ? miniCard(v, "★".repeat(r.value)) : ""; }).join("")}</div>` : ""}
     ${lists.disliked.length ? `<h2 class="fb-h">Disliked (hidden everywhere else)</h2>${grid(vids(lists.disliked))}` : ""}
@@ -950,20 +1011,36 @@ async function viewVideo(id) {
   const embed = embedHtml(v);
   const extUrl = videoUrl(v);
   const extLabel = platformLabel(v);
+  const batchLink = v.batch ? `<a class="batch-link" href="#/search?batch=${encodeURIComponent(v.batch)}">${esc(v.batch)}</a>` : "";
   const descStats = isCurated(v)
-    ? (v.batch ? `${esc(v.batch)}${v.why ? ` · ${esc(v.why)}` : ""}` : esc(v.why || ""))
+    ? (batchLink ? `${batchLink}${v.why ? ` · ${esc(v.why)}` : ""}` : esc(v.why || ""))
     : `Recommended by ${v.recommenders === 1 ? "1 person" : `${v.recommenders.toLocaleString()} people`}${v.strong ? ` (${v.strong} emphatically)` : ""} · mentioned by ${plural(v.people, "HNer")} across ${plural(v.months, "month")}${years >= 1 ? `, ${fmtMonth(v.first)} – ${fmtMonth(v.last)}` : ""} · score ${v.score}`;
   const showComments = !isCurated(v) || d.mentions.length > 0;
+  const isWatched = watched().has(id);
+  const qIdx = UI.queue ? UI.queue.ids.indexOf(id) : -1;
+  const qNextId = (qIdx !== -1 && qIdx + 1 < UI.queue.ids.length) ? UI.queue.ids[qIdx + 1] : null;
+  const qNextVid = qNextId ? S.byId.get(qNextId) : null;
+  const queueBar = qIdx !== -1 ? `<div class="queue-bar">
+      <span class="queue-lbl">${esc(UI.queue.label || "Queue")} · ${qIdx + 1} / ${UI.queue.ids.length}</span>
+      <span class="queue-next">
+        ${qNextVid ? `<a class="btn primary" href="#/v/${esc(qNextVid.id)}">Next: ${esc(qNextVid.title.slice(0, 42))}${qNextVid.title.length > 42 ? "…" : ""} ▸</a>` : `<span>End of queue</span>`}
+        <button class="linkish" data-act="queue-clear">Clear</button>
+      </span>
+    </div>` : "";
 
   return `<div class="watch">
     <div>
       <div class="player" id="player-slot"></div>
+      ${queueBar}
       <h1>${esc(v.title)}</h1>
       <div class="watch-row">
         <div class="channel">${avatar(v.channel || v.title)}<div><div class="channel-name">${esc(v.channel)}</div><div class="card-meta">${[v.year || (v.published ? v.published.slice(0, 4) : ""), v.language || "", v.views != null ? fmtViews(v.views) : "", v.duration ? fmtDuration(v.duration) : ""].filter(Boolean).join(" · ")}</div></div></div>
         <button class="btn${inList("liked", id) ? " on" : ""}" data-act="like" data-id="${esc(id)}">♥ ${inList("liked", id) ? "Liked" : "Like"}</button>
         <button class="btn${inList("disliked", id) ? " on" : ""}" data-act="dislike" data-id="${esc(id)}">✕ ${inList("disliked", id) ? "Disliked" : "Dislike"}</button>
         <button class="btn${inList("later", id) ? " on" : ""}" data-act="later" data-id="${esc(id)}">⏱ ${inList("later", id) ? "Saved" : "Watch later"}</button>
+        <button class="btn${isWatched ? " on" : ""}" data-act="toggle-watched" data-id="${esc(id)}" title="Toggle watched state">✓ ${isWatched ? "Watched" : "Mark watched"}</button>
+        <button class="btn" data-act="share" data-id="${esc(id)}" title="Copy link (with current timestamp if playing)">↗ Share</button>
+        <button class="btn${UI.theater ? " on" : ""}" data-act="theater" title="Theater mode (f)">⬒ Theater</button>
         <a class="btn" href="${esc(extUrl)}" target="_blank" rel="noopener">${esc(extLabel)} ↗</a>
       </div>
       <div class="desc">
@@ -1037,7 +1114,7 @@ async function semanticSearch(query) {
 async function viewSearch(q) {
   const query = (q.q || "").trim();
   $("#search-input").value = query;
-  if (!query) return viewList("All videos", S.site.videos, q);
+  if (!query) return viewList(q.batch || "All videos", S.site.videos, q);
   const kw = keywordSearch(query);
   const sem = await semanticSearch(query);
   let ranked = kw;
@@ -1048,7 +1125,7 @@ async function viewSearch(q) {
     sem.forEach((r, i) => fused.set(r.id, (fused.get(r.id) || 0) + 1 / (20 + i)));
     ranked = [...fused.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => S.byId.get(id)).filter(Boolean);
   }
-  const shown = q.sort && q.sort !== "score" || q.when || q.len ? applyControls(ranked, q) : ranked.filter(v => !isHidden(v) && !(settings.hideWatched && watched().has(v.id)));
+  const shown = (q.sort && q.sort !== "score") || q.when || q.len || q.plat || q.reg || q.batch ? applyControls(ranked, q) : ranked.filter(v => !isHidden(v) && !(settings.hideWatched && watched().has(v.id)));
   const how = sem ? "keyword + semantic" : "keyword";
   return `<div class="page-head"><h1>“${esc(query)}”</h1>${sortControls({ sort: "score", ...q })}<div class="sub">${plural(shown.length, "result")} (${how} search)</div></div>${grid(shown)}`;
 }
@@ -1069,7 +1146,7 @@ function viewAbout() {
   const stat = (n, l) => n == null ? "" : `<div class="stat"><b>${typeof n === "number" ? n.toLocaleString() : esc(n)}</b><span>${esc(l)}</span></div>`;
   if (S.site.mode === "curated") {
     return `<div class="prose"><h1>About</h1>
-      <p><b>EmmTube</b> — a quiet, anti-algorithmic video shelf built around a living psychological and aesthetic profile (<code>data/psych_profile.md</code>). Less is more.</p>
+      <p><b>EmmTube</b> — a quiet, anti-algorithmic video shelf built around a living psychological and aesthetic profile${FB.server ? " (<code>data/psych_profile.md</code>)" : ""}. Less is more.</p>
       <p>Instead of maximizing watch time or trapping you in your past topics, every pick here is chosen as an <b>oblique mirror</b>: works with real craft, negative capability, and an unfiltered human pulse — across YouTube, Internet Archive, NFB, Vimeo, and film archives.</p>
       <div class="statgrid">
         ${stat(s.videos, "curated picks")}${stat(S.areas.size, "entry doors")}${stat(S.topics.size, "lenses")}${stat(s.platforms, "platforms")}
@@ -1121,19 +1198,28 @@ async function render() {
   const token = ++renderToken;
   const [p0, p1] = parts;
   flushPromptAnswer(false);
-  if (p0 !== "v") flushDwell(false);
+  if (p0 !== "v" && p0 !== "channel") flushDwell(false);
+  if (p0 !== "v" && UI.theater) { UI.theater = false; document.body.classList.remove("theater"); }
   peekedThisView.clear();
   let html, nav = p0 || "home";
   switch (p0) {
     case undefined: html = viewHome(q); break;
-    case "longs": html = viewList("Longs", S.site.videos.filter(v => v.duration >= 1800), q, { sub: "Videos of 30 minutes or more: talks, lectures, courses, documentaries." }); break;
+    case "longs": html = viewList("Longs", S.site.videos.filter(v => v.duration >= 1800), q, { sub: S.site.mode === "curated" ? "Films, lectures, performances & documentaries of 30 minutes or more." : "Videos of 30 minutes or more: talks, lectures, courses, documentaries." }); break;
     case "topics": html = viewTopics(); break;
     case "t": html = viewTopic(p1, q); nav = "topics"; break;
     case "v": html = await viewVideo(p1); nav = ""; break;
     case "search": html = await viewSearch(q); nav = ""; break;
     case "liked": html = viewList("Liked videos", vids(lists.liked), { sort: "none", ...q }, { emptyMsg: "Like videos with ♥ or the l key." }); break;
     case "history": html = viewList("History", vids(lists.history), { sort: "none", showHidden: 1, ...q }, { emptyMsg: "Videos you open appear here." }); break;
-    case "later": html = viewList("Watch later", vids(lists.later), { sort: "none", ...q }, { emptyMsg: "Save videos with ⏱ or the w key." }); break;
+    case "later": {
+      const laterVids = vids(lists.later);
+      const playAll = laterVids.length >= 2
+        ? `<button class="btn primary" style="margin-bottom:18px" data-act="play-queue" data-ids="${esc(laterVids.map(v => v.id).join(","))}" data-label="Watch later">▶ Play all (${laterVids.length})</button>`
+        : "";
+      html = viewList("Watch later", laterVids, { sort: "none", ...q }, { emptyMsg: "Save videos with ⏱ or the w key." });
+      if (playAll) html = html.replace(`<div class="grid">`, `${playAll}<div class="grid">`);
+      break;
+    }
     case "journal": html = viewJournal(); break;
     case "feedback": html = viewFeedback(q); break;
     case "settings": html = viewSettings(); break;
@@ -1146,7 +1232,13 @@ async function render() {
   }
   if (token !== renderToken) return;  // a newer navigation started while we awaited
   $("#main").innerHTML = html;
-  if (window.Player) Player.afterRender(p0 === "v" ? S.byId.get(p1) || null : null);
+  const dockVid = p0 === "v" ? (S.byId.get(p1) || null) : (p0 === "channel" && window.Views ? Views.activeVideo() : null);
+  if (p0 === "channel" && dockVid) {
+    pushHistory(dockVid.id, "channel");
+    startDwell(dockVid.id, "channel");
+  }
+  const startSec = p0 === "v" && q.t ? Number(q.t) || 0 : 0;
+  if (window.Player) Player.afterRender(dockVid, startSec);
   $$(".sidebar a").forEach(a => a.classList.toggle("active",
     q.area && p0 === undefined ? a.dataset.area === q.area : a.dataset.nav === nav));
   document.body.classList.remove("nav-open");
@@ -1159,19 +1251,68 @@ async function render() {
 SORTS.none = ["Date added", () => 0];
 
 /* ---------------- events ---------------- */
-// Update the like/dislike/later buttons on the video page without re-rendering (which would reload the player).
+function startQueue(ids, label = "Queue") {
+  const clean = (ids || []).filter(id => S.byId.has(id));
+  if (!clean.length) return;
+  UI.queue = { ids: clean, label };
+  toast(`Queued ${plural(clean.length, "video")}`);
+  location.hash = "#/v/" + encodeURIComponent(clean[0]);
+}
+window.onPlayerEnded = id => {
+  if (!UI.queue) return;
+  const i = UI.queue.ids.indexOf(id);
+  if (i !== -1 && i + 1 < UI.queue.ids.length) {
+    const nextId = UI.queue.ids[i + 1];
+    const nextV = S.byId.get(nextId);
+    toast(nextV ? `Up next: ${nextV.title}` : "Playing next in queue");
+    location.hash = "#/v/" + encodeURIComponent(nextId);
+  }
+};
+function toggleTheater() {
+  if (parseHash().parts[0] !== "v") return;
+  UI.theater = !UI.theater;
+  document.body.classList.toggle("theater", UI.theater);
+  const b = $('.watch [data-act="theater"]');
+  if (b) b.classList.toggle("on", UI.theater);
+  if (window.Player && Player.dock) requestAnimationFrame(() => Player.dock());
+}
+// Update the like/dislike/later/watched buttons on the video page without re-rendering (which would reload the player).
 function refreshWatchButtons(id) {
   const set = (act, on, onText, offText) => { const b = $(`.watch [data-act="${act}"]`); if (b) { b.classList.toggle("on", on); b.textContent = on ? onText : offText; } };
   set("like", inList("liked", id), "♥ Liked", "♥ Like");
   set("dislike", inList("disliked", id), "✕ Disliked", "✕ Dislike");
   set("later", inList("later", id), "⏱ Saved", "⏱ Watch later");
+  set("toggle-watched", watched().has(id), "✓ Watched", "✓ Mark watched");
 }
 function onAction(act, id, btn) {
   const rerenderPanel = () => { const p = $("#feedback-panel"); if (p) p.outerHTML = feedbackPanel(id); };
   if (act === "dislike") {
     const on = toggleList("disliked", id);
     toast(on ? "Disliked: hidden from your feeds" : "Dislike removed");
+    if (on && window.Views && Views.onDislike && Views.onDislike(id)) return;
     if (btn?.closest(".watch")) refreshWatchButtons(id); else if (on) btn?.closest(".card")?.remove(); else btn?.classList.remove("on");
+    return;
+  }
+  if (act === "toggle-watched") {
+    const nowWatched = !watched().has(id);
+    record(nowWatched ? "mark_watched" : "mark_unwatched", id);
+    if (window.Player) {
+      if (nowWatched) Player.markDone(id, S.byId.get(id)?.duration || 0);
+      else Player.clearProgress(id);
+    }
+    toast(nowWatched ? "Marked as watched" : "Marked as unwatched");
+    refreshWatchButtons(id);
+    return;
+  }
+  if (act === "share") {
+    const t = window.Player && Player.currentId() === id ? Player.currentTime() : 0;
+    const base = `${location.origin}${location.pathname}#/v/${encodeURIComponent(id)}`;
+    const link = t > 5 ? `${base}?t=${t}` : base;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(() => toast(t > 5 ? `Copied link at ${fmtDuration(t)}` : "Link copied")).catch(() => toast(link));
+    } else {
+      prompt("Copy link:", link);
+    }
     return;
   }
   if (act === "rate") {
@@ -1200,12 +1341,35 @@ function onAction(act, id, btn) {
   }
 }
 document.addEventListener("click", e => {
+  const seekBtn = e.target.closest("[data-seek]");
+  if (seekBtn) {
+    e.preventDefault();
+    const sec = Number(seekBtn.dataset.seek) || 0;
+    const vid = seekBtn.dataset.vid;
+    const { parts } = parseHash();
+    if (parts[0] === "v" && parts[1] === vid && window.Player && Player.seek(sec)) {
+      toast(`Jumped to ${fmtDuration(sec)}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (vid) {
+      location.hash = `#/v/${encodeURIComponent(vid)}?t=${sec}`;
+    }
+    return;
+  }
   const btn = e.target.closest("[data-act]");
   if (!btn) return;
   e.preventDefault();
   const act = btn.dataset.act;
   const id = btn.dataset.id || btn.closest("[data-id]")?.dataset.id;
-  if (act === "export") {
+  if (act === "play-queue") {
+    const ids = (btn.dataset.ids || "").split(",").filter(Boolean);
+    startQueue(ids, btn.dataset.label || "Queue");
+  } else if (act === "queue-clear") {
+    UI.queue = null;
+    $(".queue-bar")?.remove();
+    toast("Queue cleared");
+  } else if (act === "theater") {
+    toggleTheater();
+  } else if (act === "export") {
     const blob = new Blob([JSON.stringify({ events: FB.events, settings }, null, 1)], { type: "application/json" });
     const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: "emmtube-data.json" });
     a.click(); URL.revokeObjectURL(a.href);
@@ -1435,7 +1599,9 @@ function currentId() {
   const c = cardsOnPage()[selected];
   if (c) return c.dataset.id;
   const { parts } = parseHash();
-  return parts[0] === "v" ? parts[1] : null;
+  if (parts[0] === "v") return parts[1];
+  if (parts[0] === "channel" && window.Views && Views.activeVideo) return Views.activeVideo()?.id || null;
+  return null;
 }
 document.addEventListener("keydown", e => {
   const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement?.tagName);
@@ -1449,6 +1615,7 @@ document.addEventListener("keydown", e => {
     case "/": e.preventDefault(); $("#search-input").focus(); $("#search-input").select(); break;
     case "?": $("#help").showModal(); break;
     case "t": toggleTheme(); break;
+    case "f": toggleTheater(); break;
     case "j": select(selected + 1); break;
     case "k": select(selected - 1); break;
     case "Enter": { const c = cardsOnPage()[selected]; if (c) location.hash = "#/v/" + c.dataset.id; break; }
