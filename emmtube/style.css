@@ -595,3 +595,9 @@ body.theater .player { max-height: 82vh; }
 .journal-when { margin-left: auto; }
 .journal-q { font: 600 17.5px/1.3 var(--semi); color: var(--fg); margin-bottom: 6px; }
 .journal-a { font: 15.5px/1.6 var(--sans); color: var(--fg-2); white-space: pre-wrap; }
+
+/* Category shelves: horizontal slider */
+.shelf-slider { max-width: 1120px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 12px; }
+.shelf-slider > .grid { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc((100% - 2 * var(--gx)) / 3); max-width: none; }
+.shelf-slider > .grid > * { scroll-snap-align: start; }
+@media (max-width: 760px) { .shelf-slider > .grid { grid-auto-columns: 82%; gap: 16px; } }

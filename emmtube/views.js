@@ -60,26 +60,18 @@ const Views = (() => {
     const { topic, ordered } = entry;
     const live = ordered.filter(v => !isHidden(v));
     if (!live.length) return "";
-    const count = Math.min(live.length, catShown.get(slug) || CAT_STEP);
-    const slice = live.slice(0, count);
-    const rem = live.length - slice.length;
 
     return `<section class="shelf shelf-cat" data-cat="${esc(slug)}">
       <div class="shelf-head">
-        <h2><a href="#/t/${esc(slug)}">${esc(topic.name)}</a></h2>
+        <h2>${slug === "__new" ? esc(topic.name) : `<a href="#/t/${esc(slug)}">${esc(topic.name)}</a>`}</h2>
         ${topic.description ? `<span class="sub">${esc(topic.description)}</span>` : ""}
         <span class="shelf-tools">
-          <span class="shelf-count">${slice.length} / ${live.length}</span>
-          ${slice.length > CAT_STEP ? `<button class="shelf-step-btn" data-views-act="cat-less" data-cat="${esc(slug)}" title="Collapse to ${CAT_STEP}" aria-label="Show fewer in ${esc(topic.name)}">−</button>` : ""}
-          ${rem > 0 ? `<button class="shelf-plus-btn" data-views-act="cat-more" data-cat="${esc(slug)}" title="Show ${Math.min(CAT_STEP, rem)} more in ${esc(topic.name)}" aria-label="Show more in ${esc(topic.name)}">+</button>` : ""}
+          <span class="shelf-count">${live.length}</span>
+          ${live.length > CAT_STEP ? `<button class="shelf-step-btn" data-views-act="cat-scroll" data-dir="-1" aria-label="Scroll left">‹</button>
+          <button class="shelf-step-btn" data-views-act="cat-scroll" data-dir="1" aria-label="Scroll right">›</button>` : ""}
         </span>
       </div>
-      ${grid(slice)}
-      ${rem > 0 ? `<div class="shelf-more-row">
-        <button class="shelf-plus-wide" data-views-act="cat-more" data-cat="${esc(slug)}">
-          <span class="plus-glyph">+</span> More ${esc(topic.name)} <span class="shelf-rem">(${rem} more)</span>
-        </button>
-      </div>` : ""}
+      <div class="shelf-slider">${grid(live)}</div>
     </section>`;
   }
 
@@ -91,6 +83,18 @@ const Views = (() => {
     catCache = new Map();
     const usedInTopRow = new Set();
     let html = "";
+
+    // What's new: videos from the most recent batch, unwatched first.
+    const batchNum = v => parseInt(String(v.batch || "").replace(/\D+/g, ""), 10) || 0;
+    const latest = Math.max(0, ...vis.map(batchNum));
+    if (latest && !areaSlug) {
+      const fresh = vis.filter(v => batchNum(v) === latest);
+      const ordered = [...fresh.filter(v => !seen.has(v.id)), ...fresh.filter(v => seen.has(v.id))];
+      if (ordered.length) {
+        catCache.set("__new", { topic: { name: "What's new", description: `Batch #${latest}` }, ordered });
+        html += renderCatShelf("__new");
+      }
+    }
 
     for (const t of topics) {
       const matching = vis.filter(v => (v.topics || []).includes(t.slug));
@@ -316,6 +320,11 @@ const Views = (() => {
     const act = btn.dataset.viewsAct;
     if (act === "zap") zapNext(true);
     else if (act === "chan-reveal") { chanReveal = !chanReveal; render(); }
+    else if (act === "cat-scroll") {
+      e.preventDefault();
+      const row = btn.closest(".shelf-cat")?.querySelector(".shelf-slider");
+      if (row) row.scrollBy({ left: Number(btn.dataset.dir) * row.clientWidth * 0.9, behavior: "smooth" });
+    }
     else if (act === "cat-more" || act === "cat-less") {
       e.preventDefault();
       const slug = btn.dataset.cat;
