@@ -120,19 +120,13 @@ const Views = (() => {
     const pool = visiblePool();
     const seen = watched();
     const sort = q.sort || "year";
-    const langFilter = q.lang || "";
-    const platFilter = q.plat || "";
-
     const years = pool.map(yearNum).filter(y => y > 1900 && y < 2100);
     const minYr = years.length ? Math.min(...years) : 1920;
     const maxYr = years.length ? Math.max(...years) : 2026;
 
-    let items = [...pool];
-    if (langFilter === "fr") items = items.filter(v => /\bFR\b/i.test(v.language || ""));
-    else if (langFilter === "silent") items = items.filter(v => /no dialogue|silent|instrumental/i.test(v.language || ""));
-    else if (langFilter === "other") items = items.filter(v => v.language && !/^EN$/i.test(v.language) && !/\bFR\b/i.test(v.language) && !/no dialogue|silent|instrumental/i.test(v.language));
-
-    if (platFilter) items = items.filter(v => platformOf(v) === platFilter);
+    // Same filters as the grid lists (length, year, kind, theme, mood, region, language, ...).
+    const facets = curatedFacets();
+    let items = pool.filter(v => matchFacets(v, q, facets));
 
     if (sort === "year") items.sort((a, b) => yearNum(a) - yearNum(b));
     else if (sort === "newest") items.sort((a, b) => yearNum(b) - yearNum(a));
@@ -140,35 +134,14 @@ const Views = (() => {
     else if (sort === "short") items.sort((a, b) => (a.duration || 99999) - (b.duration || 99999));
     else if (sort === "long") items.sort((a, b) => (b.duration || 0) - (a.duration || 0));
 
-    const mkLink = (s, l, p) => {
-      const sp = new URLSearchParams();
-      if (s) sp.set("sort", s);
-      if (l) sp.set("lang", l);
-      if (p) sp.set("plat", p);
-      return "#/index?" + sp.toString();
-    };
+    const mkLink = s => "#/index?" + new URLSearchParams({ ...q, sort: s });
     const sortLinks = [
       ["year", `${minYr}→${maxYr}`],
       ["newest", "Newest"],
       ["rarest", "Rarest"],
       ["short", "Shortest"],
       ["long", "Longest"],
-    ].map(([k, lbl]) => `<a href="${mkLink(k, langFilter, platFilter)}" class="${sort === k ? "active" : ""}">${lbl}</a>`).join("");
-
-    const langLinks = [
-      ["", "All"],
-      ["fr", "FR"],
-      ["silent", "Wordless"],
-      ["other", "World"],
-    ].map(([k, lbl]) => `<a href="${mkLink(sort, k, platFilter)}" class="${langFilter === k ? "active" : ""}">${lbl}</a>`).join("");
-
-    const platLinks = [
-      ["", "All hosts"],
-      ["youtube", "YouTube"],
-      ["vimeo", "Vimeo"],
-      ["ccc", "CCC"],
-      ["archive", "Archive"],
-    ].map(([k, lbl]) => `<a href="${mkLink(sort, langFilter, k)}" class="${platFilter === k ? "active" : ""}">${lbl}</a>`).join("");
+    ].map(([k, lbl]) => `<a href="${mkLink(k)}" class="${sort === k ? "active" : ""}">${lbl}</a>`).join("");
 
     const rows = items.map(v => {
       const src = v.platform && v.platform !== "youtube" ? platformLabel(v) : (v.views != null ? fmtViews(v.views) : "YouTube");
@@ -184,9 +157,10 @@ const Views = (() => {
 
     return `<div class="page-head">
         <h1>Index</h1>
-        <div class="sub">${items.length} free films · scan fast, hover for frame</div>
+        <div class="sub">${items.length} of ${pool.length} free films · scan fast, hover for frame</div>
       </div>
-      <div class="idx-bar">${sortLinks}<span class="idx-sep">·</span>${langLinks}<span class="idx-sep">·</span>${platLinks}</div>
+      <div class="idx-bar">${sortLinks}</div>
+      <div class="controls idx-filters">${facetControls(q, pool)}</div>
       <div class="idx-list">${rows || `<div class="empty">Nothing matches.</div>`}</div>
       <div class="idx-preview" id="idx-preview"><img alt=""><div class="idx-preview-cap"></div></div>`;
   }

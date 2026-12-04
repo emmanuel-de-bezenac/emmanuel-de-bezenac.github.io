@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-01T21:43:13Z",
+  "generated_at": "2026-12-04T14:23:52Z",
   "mode": "curated",
   "placeholder": false,
   "stats": {
-    "videos": 82,
+    "videos": 107,
     "platforms": 4,
     "mentions": 0,
     "people": 0
@@ -18,19 +18,19 @@
           "slug": "obsessive-craft-extremes",
           "name": "Obsessive craft & extremes",
           "description": "What happens when someone gives themselves over completely to a form, a risk, or a pursuit.",
-          "count": 27
+          "count": 32
         },
         {
           "slug": "non-judgmental-archetypes",
           "name": "Non-judgmental archetypes",
           "description": "Complex, contradictory, strange human dynamics enacted without collapsing into moral judgment.",
-          "count": 17
+          "count": 24
         },
         {
           "slug": "body-sound-surrender",
           "name": "Body, sound & surrender",
           "description": "Movement, music, breath, and nonhuman scale — resetting the mind without words.",
-          "count": 15
+          "count": 20
         }
       ]
     },
@@ -43,19 +43,19 @@
           "slug": "alterity-unlived-lives",
           "name": "Alterity & unlived lives",
           "description": "Myths, distant cultures, and other ways of being human — oblique mirrors of who we are.",
-          "count": 25
+          "count": 35
         },
         {
           "slug": "form-as-idea",
           "name": "Form as idea",
           "description": "Works where how it is made IS the philosophical punch — waking up fresh perception.",
-          "count": 32
+          "count": 35
         },
         {
           "slug": "play-warmth-wonder",
           "name": "Play, warmth & wonder",
           "description": "Comic precision, tenderness, and radiant invention without cynicism.",
-          "count": 11
+          "count": 19
         }
       ]
     },
@@ -68,19 +68,19 @@
           "slug": "dark-uncanny-wtf",
           "name": "Dark & uncanny WTF",
           "description": "Surreal, darkly funny, unsettling, or strangely tender outsider forms.",
-          "count": 18
+          "count": 21
         },
         {
           "slug": "observational-presence",
           "name": "Observational presence",
           "description": "Zero narrator, zero preaching — pure unfiltered human portraiture and attentional friction.",
-          "count": 12
+          "count": 17
         },
         {
           "slug": "dream-eros-uncanny",
           "name": "Dream logic & desire",
           "description": "Unconscious symbols, female subjectivity, and relational tension.",
-          "count": 6
+          "count": 10
         }
       ]
     }
@@ -269,9 +269,1348 @@
       ],
       "title": "Chris Marker, compressed & unbound",
       "thesis": "Memory locked into a single frozen airport instant, then set loose across Tokyo, Guinea-Bissau, and Iceland."
+    },
+    {
+      "ids": [
+        "les-maitres-fous",
+        "borom-sarret-1963"
+      ],
+      "title": "West Africa, filmed from outside and from inside",
+      "thesis": "A French ethnographer films a Hauka ceremony near Accra in 1955; a Senegalese writer films a cart driver in Dakar in 1963."
+    },
+    {
+      "ids": [
+        "la-vie-au-bout-des-doigts",
+        "destivelle-seo-mali-1987"
+      ],
+      "title": "Two French free solos of the 1980s",
+      "thesis": "Patrick Edlinger in the Verdon in 1982 and Catherine Destivelle on the Bandiagara cliffs in 1987."
+    },
+    {
+      "ids": [
+        "i-am-20-sastry-1967",
+        "ina-femme-40-ans-1979"
+      ],
+      "title": "Asked about their lives, at 20 and at 40",
+      "thesis": "Indians born with their country answer a state film unit in 1967; French women of forty answer television in 1979."
+    },
+    {
+      "ids": [
+        "tungrus-rooster",
+        "hairat-beshir"
+      ],
+      "title": "Living with an animal",
+      "thesis": "A rooster nobody can control in a Mumbai flat, and hyenas fed by hand outside Harar for 35 years."
+    },
+    {
+      "ids": [
+        "gopnik-llm-cultural-technology",
+        "mallat-mysteres-mathematiques-ia"
+      ],
+      "title": "What a language model is, twice",
+      "thesis": "A child psychologist compares LLMs to libraries; a mathematician asks why they generalise at all."
+    },
+    {
+      "ids": [
+        "cao-fei-whose-utopia",
+        "indes-galantes-cogitore"
+      ],
+      "title": "Dancing where it is not expected",
+      "thesis": "Factory workers dance between production lines in Foshan; krump dancers take the stage of the Paris Opera."
+    },
+    {
+      "ids": [
+        "tanya-tagaq-polaris-2014",
+        "huun-huur-tu-kexp"
+      ],
+      "title": "Two throat-singing traditions",
+      "thesis": "An Inuk singer improvising alone in front of a choir, and a Tuvan quartet playing a repertoire."
+    },
+    {
+      "ids": [
+        "lovejoy-how-to-dispose-of-a-body",
+        "gates-of-heaven"
+      ],
+      "title": "What to do with the dead",
+      "thesis": "A practical survey of options for human bodies, and the owners and clients of two Californian pet cemeteries."
     }
   ],
   "videos": [
+    {
+      "id": "indes-galantes-cogitore",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "9h9HP-VOJv4",
+      "url": "https://www.youtube.com/watch?v=9h9HP-VOJv4",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Les Indes galantes",
+      "channel": "Clément Cogitore · Opéra national de Paris",
+      "year": "2017",
+      "published": "2017-01-01",
+      "language": "No dialogue",
+      "duration": 346,
+      "views": 1347590,
+      "batch": "Batch #7",
+      "why": "Krump dancers on Rameau, on the stage of the Opéra Bastille",
+      "summary": "A circle of krump dancers performs to the 'Danse du Grand Calumet de la Paix' from Rameau's 1735 opera-ballet. Choreography by Bintou Dembélé, Grichka and Brahim Rachiki; filmed by Clément Cogitore for the Paris Opera's 3e Scène.",
+      "hypothesis": "The catalog has no dance. This is six minutes, French, from 2017, and the bodies carry all of it: baroque rhythm and a street form from Los Angeles turn out to fit each other.",
+      "format": "dance film",
+      "focus": -0.6,
+      "edge": 0.2,
+      "late_night": true,
+      "register": "awe",
+      "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "performance",
+      "women": false,
+      "questions": [
+        "At what point did the music and the dancing stop feeling like two separate things?",
+        "Which dancer did you keep watching, and what were they doing differently?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "body-sound-surrender",
+        "alterity-unlived-lives"
+      ],
+      "score": 107.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "ilha-das-flores-1989",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "h30BO_6kFNM",
+      "url": "https://www.youtube.com/watch?v=h30BO_6kFNM",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Ilha das Flores (Isle of Flowers)",
+      "channel": "Jorge Furtado · Casa de Cinema de Porto Alegre",
+      "year": "1989",
+      "published": "1989-01-01",
+      "language": "PT / EN subs",
+      "duration": 789,
+      "views": 394113,
+      "batch": "Batch #7",
+      "why": "A tomato followed from the field to a dump in Porto Alegre, narrated like an encyclopedia",
+      "summary": "A fast mock-educational film follows one tomato from Mr. Suzuki's field to a supermarket, a kitchen, a bin, and then a dump on Ilha das Flores, where pigs get first pick and people get what the pigs leave.",
+      "hypothesis": "First Latin American film in the catalog. It is funny for ten minutes by defining every word it uses, and the definitions are what make the last three minutes hard to watch. No moral is stated.",
+      "format": "satirical essay short",
+      "focus": 0.3,
+      "edge": 0.5,
+      "late_night": false,
+      "register": "play",
+      "medium_mode": "verbal",
+      "region": "latin-america",
+      "kind": "film",
+      "women": false,
+      "questions": [
+        "When did the joke of defining everything stop being a joke for you?",
+        "Would the film be weaker if the narrator had said what he thinks?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "dark-uncanny-wtf",
+        "form-as-idea"
+      ],
+      "score": 106.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "i-am-20-sastry-1967",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "fA8h74ZW8Ok",
+      "url": "https://www.youtube.com/watch?v=fA8h74ZW8Ok",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "I Am 20",
+      "channel": "S.N.S. Sastry · Films Division of India",
+      "year": "1967",
+      "published": "1967-01-01",
+      "language": "EN / HI",
+      "duration": 1126,
+      "views": 591463,
+      "batch": "Batch #7",
+      "why": "Indians born in 1947, the year of independence, asked about their lives at 20",
+      "summary": "In 1967 the state film unit interviewed young people across India who were born in the year of independence: students, farmers, a soldier, the unemployed. They talk about work, marriage, the country and what they expect from it.",
+      "hypothesis": "A state-commissioned film that lets its subjects be bored, vain, funny or angry on camera. It is a country described by people the same age as the country, and many of their answers could be given today.",
+      "format": "interview documentary",
+      "focus": 0.1,
+      "edge": -0.2,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "relational",
+      "region": "south-asia",
+      "kind": "doc",
+      "women": false,
+      "questions": [
+        "Which of the twenty-year-olds would you most like to hear from again at 79?",
+        "What would you have answered at 20 to the question about what you owe your country?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "observational-presence",
+        "non-judgmental-archetypes"
+      ],
+      "score": 105.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "two-cars-one-night",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "aFmbIO_JTH0",
+      "url": "https://www.youtube.com/watch?v=aFmbIO_JTH0",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Two Cars, One Night",
+      "channel": "Taika Waititi",
+      "year": "2003",
+      "published": "2003-01-01",
+      "language": "EN",
+      "duration": 678,
+      "views": 731414,
+      "batch": "Batch #7",
+      "why": "Three Māori kids wait in cars outside a pub in Te Kaha",
+      "summary": "Two boys and a girl are left in parked cars while the adults drink inside the Te Kaha pub. Over the evening the insults between the cars turn into a conversation. Black and white, eleven minutes.",
+      "hypothesis": "The catalog has almost no children and little plain warmth. The film does not comment on the adults in the pub; it stays in the car park with the kids and their timing.",
+      "format": "short film",
+      "focus": -0.4,
+      "edge": -0.5,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "relational",
+      "region": "oceania",
+      "kind": "film",
+      "women": false,
+      "questions": [
+        "What was the exact moment Romeo and Polly stopped being enemies?",
+        "What did you do as a child during the hours adults left you waiting?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "non-judgmental-archetypes"
+      ],
+      "score": 104.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "borom-sarret-1963",
+      "curated": true,
+      "platform": "archive",
+      "platform_label": "Internet Archive",
+      "source_id": "borom-sarret",
+      "url": "https://archive.org/details/borom-sarret",
+      "embed_url": "https://archive.org/embed/borom-sarret",
+      "stream_url": "",
+      "thumb": "https://archive.org/services/img/borom-sarret",
+      "embeddable": true,
+      "title": "Borom Sarret",
+      "channel": "Ousmane Sembène",
+      "year": "1963",
+      "published": "1963-01-01",
+      "language": "FR",
+      "duration": 1201,
+      "views": null,
+      "batch": "Batch #7",
+      "why": "One day of a cart driver in Dakar, three years after independence",
+      "summary": "A man drives his horse cart through Dakar and takes whoever needs carrying: a pregnant woman, a man with a dead child, a griot who gets his money. A paying customer talks him into entering the former French quarter, where carts are banned. His thoughts are heard in French voice-over.",
+      "hypothesis": "Often described as the first film made in Africa by a sub-Saharan African director. You rated Les Maîtres Fous 4 stars; that is West Africa filmed by a French ethnographer. This is Dakar filmed by a Senegalese writer eight years later.",
+      "format": "short film",
+      "focus": 0.1,
+      "edge": 0.0,
+      "late_night": true,
+      "register": "ache",
+      "medium_mode": "relational",
+      "region": "africa",
+      "kind": "film",
+      "women": false,
+      "questions": [
+        "The driver blames himself, the griot, and the state in turn. Which did you believe?",
+        "How does hearing his thoughts in French, while the city speaks Wolof, change the film?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "non-judgmental-archetypes",
+        "alterity-unlived-lives"
+      ],
+      "score": 103.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "affairs-of-the-art",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "NFB",
+      "source_id": "dIrNA_hy0l8",
+      "url": "https://www.youtube.com/watch?v=dIrNA_hy0l8",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Affairs of the Art",
+      "channel": "Joanna Quinn & Les Mills · NFB / Beryl Productions",
+      "year": "2021",
+      "published": "2021-01-01",
+      "language": "EN",
+      "duration": 986,
+      "views": 191547,
+      "batch": "Batch #7",
+      "why": "A 59-year-old Welsh factory worker takes up drawing; her whole family is obsessive",
+      "summary": "Beryl, 59, decides to become an artist and draws her husband on the stairs. She describes the family's fixations as she goes: her own, her son's with machines, and her sister Beverly's with dead animals and taxidermy. Drawn by hand in pencil.",
+      "hypothesis": "The catalog's obsessives are mostly solitary men treated with gravity (Herzog, Gould, Bacon, Steiner). Here obsession belongs to a working-class woman and is played for comedy, without mocking her.",
+      "format": "hand-drawn animated short",
+      "focus": -0.1,
+      "edge": 0.4,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "animation",
+      "women": true,
+      "questions": [
+        "Is Beryl's late obsession different in kind from Beverly's lifelong one?",
+        "Which of your own fixations would look funniest drawn this way?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "obsessive-craft-extremes"
+      ],
+      "score": 102.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "bob-emergency-part-1",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "lvh6NLqKRfs",
+      "url": "https://www.youtube.com/watch?v=lvh6NLqKRfs",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "The Bob Emergency: a study of athletes named Bob, Part I",
+      "channel": "Jon Bois · Secret Base",
+      "year": "2019",
+      "published": "2019-01-01",
+      "language": "EN",
+      "duration": 2542,
+      "views": 2540915,
+      "batch": "Batch #7",
+      "why": "A statistical history of athletes named Bob, told with charts",
+      "summary": "Jon Bois counts every professional athlete named Bob, plots their rise and decline over a century, and stops on individual Bobs: boxers, a long-jumper, players nobody remembers. Built from charts, newspaper clippings and satellite imagery.",
+      "hypothesis": "Not niche by view count, but nothing else in the catalog is like it: American sports, a silly premise, and real statistics used to tell stories about forgotten people. Part II is on the same channel.",
+      "format": "data documentary",
+      "focus": 0.2,
+      "edge": 0.3,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
+      "questions": [
+        "Which Bob's story stayed with you after the joke wore off?",
+        "What does the film gain by choosing its subjects by first name instead of by importance?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "non-judgmental-archetypes"
+      ],
+      "score": 101.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "tanya-tagaq-polaris-2014",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "mBjSC_8UJLY",
+      "url": "https://www.youtube.com/watch?v=mBjSC_8UJLY",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Tanya Tagaq — Uja (Polaris Music Prize Gala, 2014)",
+      "channel": "Tanya Tagaq · Polaris Music Prize",
+      "year": "2014",
+      "published": "2014-01-01",
+      "language": "No words",
+      "duration": 636,
+      "views": 3846,
+      "batch": "Batch #7",
+      "why": "Inuk throat singer improvises for ten minutes with a choir, drums and violin",
+      "summary": "Tanya Tagaq, from Cambridge Bay in Nunavut, performs at the gala where her album Animism won the 2014 Polaris Prize. She improvises growls, breaths and cries over a choir and band while the names of missing and murdered Indigenous women scroll on a screen behind her.",
+      "hypothesis": "The catalog's music is mostly calm and virtuosic. This is loud, physical and hard to place in any genre. Under 4,000 views on the official upload.",
+      "format": "live performance",
+      "focus": -0.5,
+      "edge": 0.8,
+      "late_night": false,
+      "register": "uncanny",
+      "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "performance",
+      "women": true,
+      "questions": [
+        "Did you hear it as music, as ritual, or as something else?",
+        "What did your own body do while listening?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "body-sound-surrender",
+        "dark-uncanny-wtf"
+      ],
+      "score": 100.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "tungrus-rooster",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "PI_FYuxUq4c",
+      "url": "https://www.youtube.com/watch?v=PI_FYuxUq4c",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Tungrus",
+      "channel": "Rishi Chandna · NYT Op-Docs",
+      "year": "2018",
+      "published": "2018-01-01",
+      "language": "HI / EN subs",
+      "duration": 756,
+      "views": 609484,
+      "batch": "Batch #7",
+      "why": "A Mumbai family shares a small flat with a rooster and discusses eating it",
+      "summary": "The father of a middle-class Mumbai family brought home a chick. It is now an adult rooster that attacks the cats, soils the flat and wakes everyone. Each family member explains to the camera what should be done about it.",
+      "hypothesis": "A comedy about a family, filmed by observing. The animal is never made cute, and the father's attachment and his plan to eat it are both left standing.",
+      "format": "observational short",
+      "focus": -0.3,
+      "edge": 0.4,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "nonhuman",
+      "region": "south-asia",
+      "kind": "doc",
+      "women": false,
+      "questions": [
+        "Whose side were you on: the father, the sons, the cats or the rooster?",
+        "Did the ending change how you saw the father?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "observational-presence"
+      ],
+      "score": 99.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "maries-dictionary",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "iRDmRXCizEM",
+      "url": "https://www.youtube.com/watch?v=iRDmRXCizEM",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Marie's Dictionary",
+      "channel": "Emmanuel Vaughan-Lee · Global Oneness Project",
+      "year": "2014",
+      "published": "2014-01-01",
+      "language": "EN / Wukchumni",
+      "duration": 576,
+      "views": 328890,
+      "batch": "Batch #7",
+      "why": "The last fluent speaker of Wukchumni types a dictionary, one word at a time",
+      "summary": "Marie Wilcox, in California's San Joaquin Valley, is the last fluent speaker of Wukchumni. Over several years she typed a dictionary with one finger, then recorded every entry aloud with her grandson.",
+      "hypothesis": "Devotion to a task with no audience and no reward, by an elderly woman who does not describe it as heroic. Nine minutes.",
+      "format": "documentary short",
+      "focus": 0.0,
+      "edge": -0.4,
+      "late_night": true,
+      "register": "ache",
+      "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": true,
+      "questions": [
+        "What do you think she felt when the last word was recorded?",
+        "Is there knowledge that only you hold and have not written down?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "observational-presence"
+      ],
+      "score": 98.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "hairat-beshir",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "The Atlantic",
+      "source_id": "H0-bozoTxEE",
+      "url": "https://www.youtube.com/watch?v=H0-bozoTxEE",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Hairat",
+      "channel": "Jessica Beshir · The Atlantic Selects",
+      "year": "2017",
+      "published": "2017-01-01",
+      "language": "AM / EN subs",
+      "duration": 399,
+      "views": 41174,
+      "batch": "Batch #7",
+      "why": "A man in Harar, Ethiopia, has fed wild hyenas by hand every night for 35 years",
+      "summary": "Yussuf Mume Saleh walks outside the walls of Harar each night and calls the spotted hyenas by name. Filmed in black and white, with a poem in voice-over and almost no explanation.",
+      "hypothesis": "The 'nonhuman' mode is the thinnest in the catalog (12%). This one is about a relation with animals that is neither pet-keeping nor wildlife filming. Ethiopian-Mexican director; six minutes.",
+      "format": "observational short",
+      "focus": -0.7,
+      "edge": 0.3,
+      "late_night": true,
+      "register": "awe",
+      "medium_mode": "nonhuman",
+      "region": "africa",
+      "kind": "doc",
+      "women": true,
+      "questions": [
+        "Did the hyenas seem tame, or did he seem to have crossed over to them?",
+        "What did the black and white remove that colour would have told you?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "observational-presence",
+        "body-sound-surrender"
+      ],
+      "score": 97.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "notes-on-blindness-short",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "0LoOWpWHMQw",
+      "url": "https://www.youtube.com/watch?v=0LoOWpWHMQw",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Notes on Blindness",
+      "channel": "Peter Middleton & James Spinney · NYT Op-Docs",
+      "year": "2014",
+      "published": "2014-01-01",
+      "language": "EN",
+      "duration": 740,
+      "views": 126652,
+      "batch": "Batch #7",
+      "why": "A theologian's tape-recorded diary of going blind, lip-synced by actors",
+      "summary": "John Hull lost his sight in 1983 and kept an audio diary for three years. The film uses his original cassettes: what happens to his visual memories, why he stops smiling, and how rain lets him hear the shape of a garden.",
+      "hypothesis": "A precise first-person description of perception changing, by someone who refuses both self-pity and consolation. It describes a sense, which no other pick does.",
+      "format": "documentary short",
+      "focus": 0.2,
+      "edge": 0.1,
+      "late_night": true,
+      "register": "lucid",
+      "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
+      "questions": [
+        "Which of his observations about blindness had you never considered?",
+        "What does rain do for him that light does for you?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "form-as-idea"
+      ],
+      "score": 96.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "pasta-grannies-su-filindeu",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "BjYC71NSipw",
+      "url": "https://www.youtube.com/watch?v=BjYC71NSipw",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Gianfranca makes su filindeu",
+      "channel": "Pasta Grannies",
+      "year": "2026",
+      "published": "2026-01-01",
+      "language": "IT / EN subs",
+      "duration": 729,
+      "views": 248650,
+      "batch": "Batch #7",
+      "why": "A Sardinian woman who taught herself one of the rarest pastas in Italy",
+      "summary": "In Sennori, Sardinia, Gianfranca pulls semolina dough by hand into hundreds of hair-thin strands, lays them in three crossed layers on a round tray and dries them into a sheet that is broken into mutton broth. Few people can make it.",
+      "hypothesis": "Mastery in the catalog is mostly male and solemn. Here it is an older woman in her kitchen, cheerful, with no narrator explaining why it matters.",
+      "format": "craft portrait",
+      "focus": -0.7,
+      "edge": -0.7,
+      "late_night": true,
+      "register": "play",
+      "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": true,
+      "questions": [
+        "At which fold did the dough stop looking like something hands could do?",
+        "Whose kitchen skill in your family has nobody filmed?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "observational-presence"
+      ],
+      "score": 95.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "tom7-gradieeent-half-decent",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "Ae9EKCyI1xU",
+      "url": "https://www.youtube.com/watch?v=Ae9EKCyI1xU",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "GradIEEEnt half decent: The hidden power of imprecise lines",
+      "channel": "Tom Murphy VII (suckerpinch)",
+      "year": "2023",
+      "published": "2023-01-01",
+      "language": "EN",
+      "duration": 3302,
+      "views": 392666,
+      "batch": "Batch #7",
+      "why": "Training neural networks whose only nonlinearity is floating-point rounding error",
+      "summary": "Tom Murphy VII shows that a mathematically linear function, computed in half-precision IEEE floats, is not linear, and that the rounding error is enough to train networks and to compute with. He then pushes the trick far past any practical use.",
+      "hypothesis": "This is about your own field, done as a joke by someone with the skills to carry it out for real. The premise (a 'linear' network that learns) attacks an assumption you use daily.",
+      "format": "research comedy",
+      "focus": 0.8,
+      "edge": 0.6,
+      "late_night": false,
+      "register": "play",
+      "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
+      "questions": [
+        "Where exactly does the standard argument that linear layers collapse fail on real hardware?",
+        "Which assumption in your own models holds only on paper?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "play-warmth-wonder",
+        "obsessive-craft-extremes"
+      ],
+      "score": 94.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "bhargava-poetry-drumming-mathematics",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "IHES",
+      "source_id": "0LraLjkvgGo",
+      "url": "https://www.youtube.com/watch?v=0LraLjkvgGo",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Poetry, Drumming and Mathematics",
+      "channel": "Manjul Bhargava · IHES",
+      "year": "2023",
+      "published": "2023-01-01",
+      "language": "EN",
+      "duration": 3899,
+      "views": 7461,
+      "batch": "Batch #7",
+      "why": "Fields medallist on the mathematics found by Sanskrit poets and tabla players",
+      "summary": "Manjul Bhargava, who is also a trained tabla player, explains how counting rhythms of long and short syllables led Indian scholars such as Pingala and Hemachandra to binary expansions, Pascal's triangle and the Fibonacci numbers centuries before Europe, with demonstrations.",
+      "hypothesis": "Mathematics from a tradition where it was a branch of poetics, presented by someone inside both. 7,000 views.",
+      "format": "public lecture",
+      "focus": 0.7,
+      "edge": -0.2,
+      "late_night": false,
+      "register": "awe",
+      "medium_mode": "verbal",
+      "region": "south-asia",
+      "kind": "talk",
+      "women": false,
+      "questions": [
+        "Which result surprised you most to find in a treatise on verse?",
+        "Does a theorem feel different when you can hear it as a rhythm?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "play-warmth-wonder"
+      ],
+      "score": 93.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "gopnik-llm-cultural-technology",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "Simons Institute",
+      "source_id": "k7rPtFLH6yw",
+      "url": "https://www.youtube.com/watch?v=k7rPtFLH6yw",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Large Language Models as a Cultural Technology",
+      "channel": "Alison Gopnik · Simons Institute",
+      "year": "2022",
+      "published": "2022-01-01",
+      "language": "EN",
+      "duration": 956,
+      "views": 4534,
+      "batch": "Batch #7",
+      "why": "A developmental psychologist argues LLMs are closer to libraries than to minds",
+      "summary": "Alison Gopnik argues that large language models should be compared to writing, print and libraries, which pass on what people already know, and not to individual agents. She contrasts them with how young children learn by experimenting on the world.",
+      "hypothesis": "Sixteen minutes, no hype, from someone whose expertise is children, not models. It gives a different question to ask about LLMs than 'are they intelligent'.",
+      "format": "research talk",
+      "focus": 0.8,
+      "edge": -0.3,
+      "late_night": false,
+      "register": "lucid",
+      "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "talk",
+      "women": true,
+      "questions": [
+        "What would a model need in order to learn the way her four-year-olds do?",
+        "Does the library comparison still hold for the systems of 2026?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "form-as-idea"
+      ],
+      "score": 92.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "bertrand-grandes-deconvenues",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "Librairie Mollat",
+      "source_id": "hJbYOelfC6g",
+      "url": "https://www.youtube.com/watch?v=hJbYOelfC6g",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Les grandes déconvenues : la Renaissance, Sumatra, les frères Parmentier",
+      "channel": "Romain Bertrand · Librairie Mollat",
+      "year": "2024",
+      "published": "2024-01-01",
+      "language": "FR",
+      "duration": 3811,
+      "views": 1934,
+      "batch": "Batch #7",
+      "why": "Two Dieppe navigators reach Sumatra in 1529 and nothing goes as the legend says",
+      "summary": "Historian Romain Bertrand discusses his book on Jean and Raoul Parmentier, who sailed from Dieppe to Sumatra in 1529 and died there. He uses the voyage to show how little Europeans understood of the societies they met and how the 'Age of Discovery' was written afterwards.",
+      "hypothesis": "The catalog had no history lecture, although history is in your profile. Bertrand writes encounters from both sides using Malay and Javanese sources. Under 2,000 views.",
+      "format": "author interview",
+      "focus": 0.7,
+      "edge": -0.2,
+      "late_night": false,
+      "register": "lucid",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
+      "questions": [
+        "What did the people of Sumatra apparently make of the Parmentiers?",
+        "Which 'discovery' you learned at school would look different told from the shore?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "non-judgmental-archetypes"
+      ],
+      "score": 91.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "dufourmantelle-puissance-douceur",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "Librairie Mollat",
+      "source_id": "jYjGzKAlU2s",
+      "url": "https://www.youtube.com/watch?v=jYjGzKAlU2s",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Puissance de la douceur",
+      "channel": "Anne Dufourmantelle · Librairie Mollat",
+      "year": "2013",
+      "published": "2013-01-01",
+      "language": "FR",
+      "duration": 341,
+      "views": 221719,
+      "batch": "Batch #7",
+      "why": "A psychoanalyst argues in five minutes that gentleness is a force, not a weakness",
+      "summary": "Philosopher and psychoanalyst Anne Dufourmantelle presents her book on gentleness: what it is, why it is mistaken for weakness or sold as comfort, and what it does in a therapy room.",
+      "hypothesis": "Psychoanalysis is in your profile, and the catalog had one analyst (Adam Phillips). This is a woman's voice in French, short, with no warm-up.",
+      "format": "author talk",
+      "focus": 0.3,
+      "edge": -0.4,
+      "late_night": true,
+      "register": "ache",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
+      "questions": [
+        "Where in your own life has gentleness had more effect than force?",
+        "Is what she describes something one can decide to do?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "non-judgmental-archetypes",
+        "dream-eros-uncanny"
+      ],
+      "score": 90.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "savoy-objets-du-desir",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "Collège de France",
+      "source_id": "Wn634eByRjM",
+      "url": "https://www.youtube.com/watch?v=Wn634eByRjM",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Objets du désir, désirs d'objets (leçon inaugurale)",
+      "channel": "Bénédicte Savoy · Collège de France",
+      "year": "2017",
+      "published": "2017-01-01",
+      "language": "FR",
+      "duration": 4780,
+      "views": 3861,
+      "batch": "Batch #7",
+      "why": "How the objects in European museums got there, and who wanted them",
+      "summary": "Bénédicte Savoy's inaugural lecture for her Collège de France chair on the cultural history of artistic heritage in Europe, 18th to 20th century: the wanting, taking, moving and missing of art objects.",
+      "hypothesis": "A history of museums told as a history of desire and loss. Her later report on restitution made her widely known; this is the scholarly basis, at under 4,000 views. The recording is 80 minutes, so there may be a formal introduction at the start.",
+      "format": "inaugural lecture",
+      "focus": 0.8,
+      "edge": -0.3,
+      "late_night": false,
+      "register": "lucid",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
+      "questions": [
+        "Which museum object you know well would you now want to know the route of?",
+        "Does her account change what you feel in front of a display case?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "dream-eros-uncanny"
+      ],
+      "score": 89.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "zentner-bretz-missoula-floods",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "mXjyBE-mB8M",
+      "url": "https://www.youtube.com/watch?v=mXjyBE-mB8M",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Bretz's Spokane Flood & The Missoula Floods",
+      "channel": "Nick Zentner · Central Washington University",
+      "year": "2024",
+      "published": "2024-01-01",
+      "language": "EN",
+      "duration": 4723,
+      "views": 129583,
+      "batch": "Batch #7",
+      "why": "A geologist with a chalkboard on the floods that carved eastern Washington",
+      "summary": "Nick Zentner tells how J Harlen Bretz argued in the 1920s that the scablands of eastern Washington were cut by a catastrophic flood, was rejected for decades, and was proved right once the source, glacial Lake Missoula, was understood. A public lecture in Ellensburg.",
+      "hypothesis": "Earth science is missing from the catalog. Zentner is a teacher, not a presenter: he draws, he names the people, and he says what is still unsettled.",
+      "format": "public lecture",
+      "focus": 0.5,
+      "edge": -0.4,
+      "late_night": true,
+      "register": "awe",
+      "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
+      "questions": [
+        "What evidence would have convinced you in 1927, before a source for the water was known?",
+        "Which idea in your field is being rejected today for lack of a mechanism?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "alterity-unlived-lives",
+        "obsessive-craft-extremes"
+      ],
+      "score": 88.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "cao-fei-whose-utopia",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "OB0qJC2sp_0",
+      "url": "https://www.youtube.com/watch?v=OB0qJC2sp_0",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Whose Utopia",
+      "channel": "Cao Fei",
+      "year": "2006",
+      "published": "2006-01-01",
+      "language": "No dialogue",
+      "duration": 1206,
+      "views": 53284,
+      "batch": "Batch #7",
+      "why": "Workers in a light-bulb factory in the Pearl River Delta perform their daydreams on the shop floor",
+      "summary": "Cao Fei spent six months at the OSRAM lighting factory in Foshan. The film first shows the production lines, then workers dancing ballet, playing guitar and moving like peacocks between the machines, then each of them standing still and looking at the camera.",
+      "hypothesis": "First work from China in the catalog. It shows factory labour and the private wishes of the people doing it in the same frame, and does not say how to feel about either.",
+      "format": "artist film",
+      "focus": -0.5,
+      "edge": 0.5,
+      "late_night": true,
+      "register": "ache",
+      "medium_mode": "sensory",
+      "region": "east-asia",
+      "kind": "film",
+      "women": true,
+      "questions": [
+        "Did the dancing read as escape, as protest, or as part of the working day?",
+        "What would you perform in your own workplace if someone asked what you dream of?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "dream-eros-uncanny",
+        "body-sound-surrender"
+      ],
+      "score": 87.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "balashova-home-among-the-stars-36c3",
+      "curated": true,
+      "platform": "ccc",
+      "platform_label": "media.ccc.de",
+      "source_id": "36c3-oio-201-a-home-among-the-stars-galina-balashova-architect-of-the-soviet-space-programme",
+      "url": "https://media.ccc.de/v/36c3-oio-201-a-home-among-the-stars-galina-balashova-architect-of-the-soviet-space-programme",
+      "embed_url": "https://media.ccc.de/v/36c3-oio-201-a-home-among-the-stars-galina-balashova-architect-of-the-soviet-space-programme/oembed",
+      "stream_url": "",
+      "thumb": "https://static.media.ccc.de/media/congress/2019/oio/201-hd.jpg",
+      "embeddable": true,
+      "title": "A Home Among the Stars: Galina Balashova, Architect of the Soviet Space Programme",
+      "channel": "Aurora · 36C3",
+      "year": "2019",
+      "published": "2019-01-01",
+      "language": "EN",
+      "duration": 2692,
+      "views": null,
+      "batch": "Batch #7",
+      "why": "The architect who designed the interiors of Soyuz and Mir, mostly unpaid and uncredited",
+      "summary": "A talk on Galina Balashova, who designed the living spaces and visual identity of Soviet spacecraft including Soyuz, Mir and Buran: where up and down go in weightlessness, what colours to use, and the watercolours she painted for the cabins.",
+      "hypothesis": "Architecture, the Soviet space programme, and a woman whose work was classified for decades. The question is a practical one: how do you make a capsule a place to live.",
+      "format": "conference talk",
+      "focus": 0.4,
+      "edge": 0.2,
+      "late_night": false,
+      "register": "lucid",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
+      "questions": [
+        "Which of her design decisions would you not have thought of as a design decision?",
+        "Why does a floor matter where there is no gravity?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "obsessive-craft-extremes",
+        "alterity-unlived-lives"
+      ],
+      "score": 86.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "lovejoy-how-to-dispose-of-a-body",
+      "curated": true,
+      "platform": "ccc",
+      "platform_label": "media.ccc.de",
+      "source_id": "emf2018-141-how-to-dispose-of-a-body-a-dead-interesting-talk",
+      "url": "https://media.ccc.de/v/emf2018-141-how-to-dispose-of-a-body-a-dead-interesting-talk",
+      "embed_url": "https://media.ccc.de/v/emf2018-141-how-to-dispose-of-a-body-a-dead-interesting-talk/oembed",
+      "stream_url": "",
+      "thumb": "https://static.media.ccc.de/media/events/emf/2018/141-hd.jpg",
+      "embeddable": true,
+      "title": "How to Dispose of a Body: a Dead Interesting Talk",
+      "channel": "Sophie Lovejoy · EMF 2018",
+      "year": "2018",
+      "published": "2018-01-01",
+      "language": "EN",
+      "duration": 2215,
+      "views": null,
+      "batch": "Batch #7",
+      "why": "A cheerful survey of what can legally be done with a human body after death",
+      "summary": "Sophie Lovejoy goes through the options beyond burial and cremation, including alkaline hydrolysis and freeze-drying, with the chemistry, the law and the costs, at a British maker festival.",
+      "hypothesis": "Death treated as an engineering and logistics problem by someone who finds it interesting and is not solemn about it. A register (uncanny and verbal) the catalog had once.",
+      "format": "conference talk",
+      "focus": 0.4,
+      "edge": 0.6,
+      "late_night": false,
+      "register": "uncanny",
+      "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
+      "questions": [
+        "Which method did you find yourself preferring, and why?",
+        "Did the humour make the subject easier to think about or easier to avoid?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "dark-uncanny-wtf",
+        "play-warmth-wonder"
+      ],
+      "score": 85.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "hatoum-measures-of-distance",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "eKGPefM-Uf8",
+      "url": "https://www.youtube.com/watch?v=eKGPefM-Uf8",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Measures of Distance",
+      "channel": "Mona Hatoum",
+      "year": "1988",
+      "published": "1988-01-01",
+      "language": "AR / EN",
+      "duration": 935,
+      "views": 25385,
+      "batch": "Batch #7",
+      "why": "Letters from a mother in Beirut, read by her daughter in London",
+      "summary": "Mona Hatoum reads aloud, in English, letters her mother wrote from Beirut during the civil war. On screen, the Arabic handwriting lies over photographs of her mother in the shower, and a taped conversation between the two women in Arabic runs underneath.",
+      "hypothesis": "First work from the Arab world by an Arab artist in the catalog, and one of the few about a mother and daughter. The letters talk about the body, the father's jealousy and the war in the same tone.",
+      "format": "video art",
+      "focus": 0.1,
+      "edge": 0.4,
+      "late_night": true,
+      "register": "ache",
+      "medium_mode": "relational",
+      "region": "middle-east",
+      "kind": "film",
+      "women": true,
+      "questions": [
+        "Which layer did you follow: the voice, the handwriting, the photographs or the Arabic conversation?",
+        "What would your own mother's letters say that she would not say aloud?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "dream-eros-uncanny",
+        "non-judgmental-archetypes"
+      ],
+      "score": 84.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
+    {
+      "id": "destivelle-seo-mali-1987",
+      "curated": true,
+      "platform": "youtube",
+      "platform_label": "YouTube",
+      "source_id": "jO1wVIy-pxE",
+      "url": "https://www.youtube.com/watch?v=jO1wVIy-pxE",
+      "embed_url": "",
+      "stream_url": "",
+      "thumb": "",
+      "embeddable": true,
+      "title": "Seo (extrait) — Catherine Destivelle en solo intégral au Mali",
+      "channel": "Catherine Destivelle · Pierre-Antoine Hiroz",
+      "year": "1987",
+      "published": "1987-01-01",
+      "language": "FR",
+      "duration": 560,
+      "views": 500613,
+      "batch": "Batch #7",
+      "why": "Catherine Destivelle climbs the Bandiagara cliffs in Mali without a rope",
+      "summary": "A nine-minute excerpt from Pierre-Antoine Hiroz's 1987 film: Catherine Destivelle free-solos the sandstone of the Bandiagara escarpment in Dogon country, including a roof, filmed from close by.",
+      "hypothesis": "You have La Vie au bout des doigts (Edlinger, 1982) in the catalog. This is the same period of French climbing with a woman, on another continent, and a lighter mood. This upload is an excerpt, not the full film.",
+      "format": "climbing film",
+      "focus": -0.6,
+      "edge": -0.2,
+      "late_night": true,
+      "register": "awe",
+      "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": true,
+      "questions": [
+        "How does her way of moving differ from Edlinger's in the Verdon?",
+        "What did you feel at the roof, knowing how such moves feel on a rope?"
+      ],
+      "level": "",
+      "relevance": "",
+      "quote": "",
+      "topics": [
+        "body-sound-surrender",
+        "obsessive-craft-extremes"
+      ],
+      "score": 83.0,
+      "people": 1,
+      "recommenders": 1,
+      "strong": 1,
+      "months": 1,
+      "first": "2026-12",
+      "last": "2026-12",
+      "last_rec": "2026-12"
+    },
     {
       "id": "ramon-speaks-to-ghosts",
       "curated": true,
@@ -300,6 +1639,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did Ramón's microphone feel like delusion, ritual, or a strangely sane way to hold onto a vanished place?",
         "What vanished place or version of your life would you hold a microphone up to if you could still hear it?"
@@ -348,6 +1690,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "east-asia",
+      "kind": "performance",
+      "women": true,
       "questions": [
         "Where did your attention settle first — the hands, the room's silence between notes, or the camera's slow orbit?",
         "Did eight minutes of this do more to reset your nervous system than an hour of scrolling?"
@@ -396,6 +1741,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "relational",
+      "region": "south-asia",
+      "kind": "film",
+      "women": false,
       "questions": [
         "What specifically human quirk in this felt impossible for a model to imitate without immediately sounding fake?",
         "Did laughing at the premise soften something you normally hold tense about AI?"
@@ -444,6 +1792,9 @@
       "late_night": false,
       "register": "uncanny",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
       "questions": [
         "Does 'Loab' feel to you like a statistical attractor, an unconscious Rorschach test, or something eerily in between?",
         "What parts of the models you work with feel least domesticated — where the math still surprises you?"
@@ -492,6 +1843,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "middle-east",
+      "kind": "doc",
+      "women": true,
       "questions": [
         "At what moment did the film stop feeling 'about suffering' and start feeling unbearably alive?",
         "Why does Farrokhzad's voice never tip into pity — what is she doing differently from modern documentaries?"
@@ -540,6 +1894,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "What makes spending seven years on three sandstone moves look noble rather than absurd to you?",
         "Did watching barefoot tension on Bleau rock make your own hands itch to get back outside?"
@@ -588,6 +1945,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Which gap between empirical deep learning and mathematical theory felt sharpest in Mallat's framing?",
         "Did hearing this in French shift the texture of how you think about your own research?"
@@ -636,6 +1996,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "africa",
+      "kind": "doc",
+      "women": true,
       "questions": [
         "What small daily ritual with someone you love only becomes visible once you imagine it suddenly stopping?",
         "Did the restraint of this short make it hit harder than a full-length grief film?"
@@ -684,6 +2047,9 @@
       "late_night": false,
       "register": "awe",
       "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Where did Levin's bioelectric framing feel genuinely mind-expanding — and where did your skepticism push back?",
         "If goal-directedness lives at every scale of biology, what does that change about how you look at 'intelligence' in AI?"
@@ -732,6 +2098,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "animation",
+      "women": true,
       "questions": [
         "Which painted image or transition stayed burned behind your eyes after the credits rolled?",
         "Did the refusal to explain the literal story make the emotional current stronger or harder to enter?"
@@ -780,6 +2149,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "talk",
+      "women": true,
       "questions": [
         "What intuition from statistical physics here feels most underused in day-to-day deep learning?",
         "Did the sharp boundary between information-theoretic possibility and algorithmic hardness click in a new way?"
@@ -828,6 +2200,9 @@
       "late_night": false,
       "register": "play",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": true,
       "questions": [
         "Which unwritten social rule in your own week would immediately look absurd if someone played it straight like Ashcroft?",
         "What separates playful subversion that opens people up from prank culture that just punches down?"
@@ -876,6 +2251,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "oceania",
+      "kind": "performance",
+      "women": false,
       "questions": [
         "At what minute did you stop tracking individual instruments and start hearing the trio as a single weather system?",
         "How rare is it to watch three people collaborate for forty minutes without a single solo meant to impress?"
@@ -924,6 +2302,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Why is the idea that *tolerating tiny error* makes proofs exponentially more powerful so counterintuitive — and where else does that apply?",
         "What moment in Wigderson's story felt closest to genuine aesthetic beauty?"
@@ -972,6 +2353,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "What in your own work or digital life would actually get stronger if you deliberately *unmade* part of it?",
         "Did Nishiki's distinction between destroying and unmaking shift how you see 'less is more'?"
@@ -1020,6 +2404,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Which 'unlived life' of yours quietly surfaced while listening to Phillips?",
         "Where did he say something disarmingly simple that cut straight through an old defense?"
@@ -1068,6 +2455,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which throwaway image — a Tokyo commuter, a cat shrine, a glitching video synthesizer — felt most uncannily contemporary to 2026?",
         "How does Marker's wandering structure compare to how your own memory actually connects unrelated moments?"
@@ -1116,6 +2506,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": true,
       "questions": [
         "Why does misusing a rigid tool like Excel feel instantly more joyful than watching a slick high-budget render?",
         "What mundane tool in your own workflow secretly begs to be misused for something useless and fun?"
@@ -1164,6 +2557,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "At what exact turn did the absurd claymation stop feeling funny and hit something uncomfortably real?",
         "Why do handmade, lo-fi textures often reach the uncanny faster than photorealism?"
@@ -1212,6 +2608,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which direction unsettled or calmed you more — zooming out into the empty cosmos or zooming inside the hand?",
         "Why does this 1977 hand-composited zoom still feel more wondrous than modern CGI space visuals?"
@@ -1260,6 +2659,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did Edlinger's calm on the Verdon feel like serenity, a quiet death wish, or total presence without a gap between thought and rock?",
         "What in your own life gives you that stripped-down, zero-chatter focus?"
@@ -1308,6 +2710,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "performance",
+      "women": true,
       "questions": [
         "At what second did her vulnerability stop feeling like a performance and make the whole room hold its breath?",
         "How much of your own social armor felt suddenly obvious after watching someone drop hers completely?"
@@ -1356,6 +2761,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "performance",
+      "women": true,
       "questions": [
         "Could you trust another human being with your weight — and an arrow pointed at your heart — for ninety seconds without flinching?",
         "Why does stripping a relationship down to pure physics reveal more than two hours of dialogue?"
@@ -1404,6 +2812,9 @@
       "late_night": false,
       "register": "play",
       "medium_mode": "relational",
+      "region": "africa",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "What did the sheer collective voltage in The Shrine wake up that solitary late-night viewing rarely touches?",
         "Where does joy stop being escapism and turn into defiance?"
@@ -1452,6 +2863,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "middle-east",
+      "kind": "performance",
+      "women": false,
       "questions": [
         "At what point did a single human throat stop sounding human and start sounding like wind, metal, or an entire landscape?",
         "Why does hearing ancient acoustic mastery in a fluorescent radio studio feel so oddly electrifying?"
@@ -1500,6 +2914,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Whose instinct did you secretly side with — Chomsky's innate human nature or Foucault's suspicion of every 'natural' category?",
         "Did watching two thinkers genuinely disagree across two languages make modern podcast 'debates' look unbearably shallow?"
@@ -1548,6 +2965,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "nonhuman",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did pairing vampire bats with Duke Ellington make the creature feel funnier, eerier, or suddenly political?",
         "What happens to scientific footage the moment the maker refuses to pretend neutrality?"
@@ -1596,6 +3016,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "What was better — the alien purple ribbon drifting in total darkness, or adult scientists giggling like kids on the intercom?",
         "When was the last time something you encountered made you forget to sound smart about it?"
@@ -1644,6 +3067,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Did these empty concrete rooms feel peaceful, lonely, or like a place you'd secretly love to live for a month?",
         "When light alone carries a film with zero dialogue, what does your mind start projecting into the stillness?"
@@ -1692,6 +3118,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Which of the 36 loops did your eyes keep tracking — and why that one?",
         "Does watching 36 people share a room without ever meeting feel funny to you, or weirdly accurate about city life?"
@@ -1740,6 +3169,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "oceania",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "Was this 'good weird' or 'too weird' — and what exact moment tipped it?",
         "Which crown-obsessed little impulse of your own did this accidentally roast?"
@@ -1788,6 +3220,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "africa",
+      "kind": "performance",
+      "women": false,
       "questions": [
         "How does it change your listening when you realize one pair of hands is carrying bass, rhythm, and melody simultaneously?",
         "Did the kora pull your attention into your body or out of time?"
@@ -1836,6 +3271,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "Which tiny escalation between the two neighbors felt uncomfortably recognizable from real adult conflict?",
         "Why does pixilation make human pettiness look ten times more brutal than regular live action?"
@@ -1884,6 +3322,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Which gag made you laugh out loud — and which stunt made you wonder how Keaton survived filming it?",
         "Why does deadpan physical competence still feel fresher than almost any modern comedy?"
@@ -1932,6 +3373,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "If your whole life were anchored to one single frozen childhood image, which image comes up immediately?",
         "Did the stillness make you imagine more than moving footage ever would have?"
@@ -1980,6 +3424,9 @@
       "late_night": true,
       "register": "lucid",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Do you envy Gould's total refusal to perform for crowds, or does his solitude feel like a cage?",
         "What tiny ritual of yours feels a bit like soaking your hands in hot water before Bach?"
@@ -2028,6 +3475,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "What stands out about how Baldwin listens — not just how he talks?",
         "Was there a moment where someone on the street said something sharper than any book you've read?"
@@ -2076,6 +3526,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which scientist's world would you drop everything to visit for a week?",
         "What felt refreshing about watching experts happily admit they have no idea what's going on?"
@@ -2124,6 +3577,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": true,
       "questions": [
         "Did watching this slow your breathing down, or trigger a tiny vertigo impulse?",
         "When was the last time you felt that completely inside your body instead of your head?"
@@ -2172,6 +3628,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "relational",
+      "region": "south-asia",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Whose side was your gut on — and what does that say about how you play?",
         "What's your equivalent of the simple flute that makes the expensive mechanical toys look stupid?"
@@ -2220,6 +3679,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "nonhuman",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did the octopus feel more alien or weirdly relatable by the end?",
         "How much did Pierre Henry's weird electronic score change what you saw?"
@@ -2268,6 +3730,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "film",
+      "women": true,
       "questions": [
         "Which recurring image (key, mirror, knife, stairs, double) grabbed you — even if you can't explain why?",
         "Does this feel closer to a dream you've actually had, or a mood you avoid?"
@@ -2316,6 +3781,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "film",
+      "women": true,
       "questions": [
         "Where did the comedy flip into dread for you — and did you like being caught off guard like that?",
         "Is there something secretly satisfying about watching someone refuse to behave politely in a tiny room?"
@@ -2364,6 +3832,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Did this genuinely make you laugh without any cynicism — or did it feel too gentle?",
         "What's the most absurdly mundane obstacle that can instantly turn your day into a Pierre Étaix short?"
@@ -2412,6 +3883,9 @@
       "late_night": true,
       "register": "lucid",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "At what exact moment did the floating slab turn from a clever physics puzzle into a chilling mirror of human greed?",
         "Which of the five figures felt most uncomfortably like how groups you know actually behave under scarcity?"
@@ -2460,6 +3934,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "south-asia",
+      "kind": "performance",
+      "women": false,
       "questions": [
         "At what minute did your analytical brain stop tracking the notes and just get carried?",
         "What kind of sound or rhythm actually puts you into a mild trance?"
@@ -2508,6 +3985,9 @@
       "late_night": true,
       "register": "lucid",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Where in your own life do you catch yourself 'approximating' instead of building from the ground up?",
         "What made Evans's way of explaining feel so different from normal experts talking on YouTube?"
@@ -2556,6 +4036,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which old person's answer in the park is going to stay in your head tomorrow?",
         "If a 6-year-old sat next to you on a bench right now and asked what you're afraid of, what comes out first?"
@@ -2604,6 +4087,9 @@
       "late_night": true,
       "register": "lucid",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Be honest — after three minutes up on that board with everyone watching below, do you jump or climb back down?",
         "Which person up there reminded you most of how you handle fear when people are looking?"
@@ -2652,6 +4138,9 @@
       "late_night": false,
       "register": "uncanny",
       "medium_mode": "nonhuman",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Does implanting a magnet in your fingertip to feel Wi-Fi and microwaves strike you as brilliant curiosity or terrifying hubris?",
         "If you could add one genuinely new non-human sense to your body, which invisible force would you choose?"
@@ -2700,6 +4189,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "nonhuman",
+      "region": "middle-east",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "Why is an automated house cheerfully serving breakfast to nobody ten times bleaker than an actual war scene?",
         "Which routine in your own life keeps running on autopilot long after its original reason vanished?"
@@ -2748,6 +4240,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "doc",
+      "women": true,
       "questions": [
         "What felt most disarmingly honest here compared to how people talk on camera today?",
         "Did watching people speak about aging from 1979 make getting older feel heavier or lighter?"
@@ -2796,6 +4291,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Which single spatial deduction — a shadow angle, a smoke plume, an echo — felt most devastating as proof?",
         "What does it mean when architectural craft becomes a counter-intelligence tool?"
@@ -2844,6 +4342,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "east-asia",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "At what height did the playful skipping cross over into vertigo and dread?",
         "What in your life started as a light leap and quietly accelerated out of control?"
@@ -2892,6 +4393,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did reviving the forgotten beluga trap feel like nostalgia, theater, or an island rediscovering its own language?",
         "How does the elders' cadence of French and silence differ from how people speak on camera today?"
@@ -2940,6 +4444,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "nonhuman",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "What felt most magical about extracting hard numerical truth purely from consistency constraints — without solving the full system?",
         "Where in your own field do people brute-force simulations when a sharper symmetry or constraint could pin down the answer?"
@@ -2988,6 +4495,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Which insight about fast synaptic dynamics felt closest to something missing in artificial neural networks?",
         "Did watching a dense blackboard-level seminar with 800 views feel more nourishing than a polished popularizer?"
@@ -3036,6 +4546,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Do you lean toward Connes's Platonism — that mathematical objects exist independently — or feel uneasy about it?",
         "Which phrase of his captured the private experience of doing real math better than textbooks ever do?"
@@ -3084,6 +4597,9 @@
       "late_night": false,
       "register": "play",
       "medium_mode": "nonhuman",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "What made watching three people build their own compiler and time-traveling debugger feel so quietly subversive?",
         "Which bloated tool stack in your daily work would you replace with a tiny bespoke instrument if you had a free year?"
@@ -3132,6 +4648,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "At what point did sailing off the map on a salvaged wreck stop looking romantic and start looking brutally real?",
         "What part of that radical un-domesticated life makes you feel a pang of envy — and what part makes you grateful for warm floors?"
@@ -3180,6 +4699,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which craftsman's face or hands stayed with you on that last night of hot-metal lead?",
         "When an entire physical skill evaporates overnight into software, what actually gets lost beyond nostalgia?"
@@ -3228,6 +4750,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did this 1954 corporate fever dream feel hilarious, grotesque, or eerily identical to modern tech keynotes in prettier clothes?",
         "Which line from the musical is going to haunt your brain the next time you hear a corporate pitch?"
@@ -3276,6 +4801,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "north-america",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Where in your own craft has automation made you a 'child of the magenta line' — smoother on normal days, rustier when things break?",
         "Why does an unscripted 1997 VHS lecture still out-teach almost every modern talk on human-AI interaction?"
@@ -3324,6 +4852,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Which distinction of Graeber's — between making things and caring for people — shifted how you read the current economy?",
         "Where did his framing hit dead center, and where did you catch yourself wanting to push back?"
@@ -3372,6 +4903,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "Did Gödel's theorem feel like a wall closing in, or a door blowing open into endless mathematical richness?",
         "What part of Hamkins's exposition made a famous result suddenly feel concrete instead of mythical?"
@@ -3420,6 +4954,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "east-asia",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which step in turning cedar and graphite into a pencil was unexpectedly hypnotic to watch?",
         "Why does eleven minutes of wordless factory rhythm calm the mind faster than any 'relaxation' content?"
@@ -3468,6 +5005,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "film",
+      "women": false,
       "questions": [
         "How did three minutes of sliced 1950s corporate smiles turn so instantly sinister?",
         "Which modern cliché will look just as deranged when someone remixes it thirty years from now?"
@@ -3516,6 +5056,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "At what exact second did you realize the deadpan German engineer was pulling your leg — or did part of you want the rides to be real?",
         "Why does straight-faced mock-science feel so much funnier than obvious satire?"
@@ -3564,6 +5107,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Where did the jazz cut between hand-blown glass and bottle machines make the human craft look almost miraculous?",
         "Did the machine sequence feel oppressive, or weirdly beautiful in its own mechanical pulse?"
@@ -3612,6 +5158,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Did these 1986 teenagers feel alien, absurdly endearing, or weirdly freer than a camera-conscious crowd today?",
         "What makes un-ironic camcorder curiosity land so differently from modern street-interview content?"
@@ -3660,6 +5209,9 @@
       "late_night": true,
       "register": "play",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Was boiling and eating his own shoe pure stunt, absurd honor, or Herzog's exact philosophy of making things happen?",
         "What bet would you actually be stubborn enough to honor onstage?"
@@ -3708,6 +5260,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "Would you actually want that shepherd's life for a year — or only like the idea of it from a distance?",
         "Did this leave you calmer, or quietly restless about how noisy modern ambition is?"
@@ -3756,6 +5311,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Which single idea here made you immediately look at the room or screen around you differently?",
         "Did Berger feel genuinely open, or did you catch a hint of ideology sneaking in?"
@@ -3804,6 +5362,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Is Bacon's total lack of illusions freeing to sit with, or exhausting — and why?",
         "If you could have one drink with him in Soho, what is the one thing you'd actually push back on?"
@@ -3852,6 +5413,9 @@
       "late_night": false,
       "register": "lucid",
       "medium_mode": "verbal",
+      "region": "europe",
+      "kind": "talk",
+      "women": false,
       "questions": [
         "What made this rabbit hole satisfying instead of nerdy filler?",
         "If you stumbled on a tiny glitch like a swapped 6 and 8 tomorrow, how deep would you actually dig?"
@@ -3900,6 +5464,9 @@
       "late_night": false,
       "register": "play",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "film",
+      "women": false,
       "questions": [
         "At what exact second did you realize the narrator was bluffing — and how did your brain flip?",
         "What else in everyday life feels directed until you look one frame wider?"
@@ -3948,6 +5515,9 @@
       "late_night": false,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "north-america",
+      "kind": "film",
+      "women": false,
       "questions": [
         "Which stray scrap of sound or face jumped out of the 1961 collage and felt like it was filmed yesterday?",
         "Why can seven minutes of discarded film trimmings feel sharper than a scripted essay on modern anxiety?"
@@ -3996,6 +5566,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Where did you stop laughing and start feeling something weirder — and what was it?",
         "Does Jean-Claude look lonely to you, or secretly freer than most people with normal lives?"
@@ -4044,6 +5617,9 @@
       "late_night": true,
       "register": "uncanny",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "animation",
+      "women": false,
       "questions": [
         "Did the ending actually land emotionally, or did the cursed surrealism keep you at a distance?",
         "Which 5-second moment is going to randomly resurface in your head at 2am?"
@@ -4092,6 +5668,9 @@
       "late_night": false,
       "register": "uncanny",
       "medium_mode": "relational",
+      "region": "africa",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "What hit harder — the trance itself, or watching them calmly go back to their normal jobs the next morning?",
         "What modern equivalent of this ritual do we do without ever admitting it's a trance?"
@@ -4139,6 +5718,9 @@
       "late_night": true,
       "register": "awe",
       "medium_mode": "sensory",
+      "region": "europe",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "At what point does Steiner's devotion stop looking admirable and start looking terrifying to you?",
         "What is the version of this solitary obsession you'd secretly love to give ten years to, if nobody was watching?"
@@ -4187,6 +5769,9 @@
       "late_night": true,
       "register": "ache",
       "medium_mode": "relational",
+      "region": "north-america",
+      "kind": "doc",
+      "women": false,
       "questions": [
         "Who in this film were you secretly rooting for — even though they are a little ridiculous?",
         "Did any stranger here feel uncomfortably like a version of you thirty years from now?"

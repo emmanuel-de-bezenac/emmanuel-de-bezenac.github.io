@@ -465,18 +465,86 @@ const MOODS = { any: "Any mood", play: "Play", awe: "Awe", ache: "Ache", uncanny
 const WINDOWS = { any: ["Any time", Infinity], "1y": ["Recommended in the last year", 12], "3y": ["… last 3 years", 36], "5y": ["… last 5 years", 60] };
 const LENGTHS = { any: ["Any length", 0, Infinity], short: ["Under 20 min", 0, 1200], mid: ["20-60 min", 1200, 3600], long: ["Over 1 hour", 3600, Infinity] };
 
-function sortControls(q) {
+/* ---- curated filters: one definition, used by grid lists and the Index ---- */
+const CUR_LENGTHS = { u5: ["Under 5 min", 0, 300], s: ["5-15 min", 300, 900], m: ["15-30 min", 900, 1800], l: ["30-60 min", 1800, 3600], xl: ["Over 1 hour", 3600, Infinity] };
+const ERAS = { pre1960: ["Before 1960", 0, 1960], "1960s": ["1960-1989", 1960, 1990], "1990s": ["1990-2009", 1990, 2010], "2010s": ["2010-2019", 2010, 2020], "2020s": ["2020 and later", 2020, 9999] };
+const REGIONS = { europe: "Europe", "north-america": "North America", "latin-america": "Latin America", africa: "Africa", "middle-east": "Middle East & Central Asia", "south-asia": "South Asia", "east-asia": "East Asia", oceania: "Oceania" };
+const KINDS = { film: "Fiction & experimental film", doc: "Documentary", animation: "Animation", talk: "Talk or lecture", performance: "Music, dance, performance" };
+const MODES = { sensory: "Image & sound", relational: "People", verbal: "Words & ideas", nonhuman: "Nonhuman" };
+const LANGS = { en: "English", fr: "French", other: "Other languages", silent: "No words" };
+const VIEW_CAPS = { u10k: ["Under 10K views", 1e4], u100k: ["Under 100K views", 1e5] };
+const FACET_KEYS = ["len", "era", "kind", "theme", "reg", "mode", "region", "lang", "who", "views", "plat", "seen", "batch"];
+function langMatch(v, k) {
+  const raw = v.language || "";
+  if (/no dialogue|silent|instrumental|no words/i.test(raw)) return k === "silent";
+  // "FR / EN subs" is a French film: drop subtitle languages before testing.
+  const spoken = raw.replace(/\b[A-Z]{2}\s+(subs|CC)\b/g, "").split("/").map(x => x.trim()).filter(Boolean);
+  if (k === "en") return spoken.includes("EN");
+  if (k === "fr") return spoken.includes("FR");
+  if (k === "other") return spoken.some(x => x !== "EN" && x !== "FR");
+  return false;
+}
+function curatedFacets() {
+  const seen = watched();
+  const pairs = (obj, skip) => Object.entries(obj).filter(([k]) => k !== skip).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]);
+  const inRange = (map, get) => (v, k) => { const r = map[k]; if (!r) return true; const x = get(v); return x != null && !Number.isNaN(x) && x >= r[1] && x < r[2]; };
+  const areaOf = new Map();
+  for (const a of S.site.areas || []) for (const t of a.topics) areaOf.set(t.slug, a.slug);
+  const batches = [...new Set((S.site.videos || []).map(v => v.batch).filter(Boolean))];
+  return [
+    { key: "len", any: "Any length", opts: pairs(CUR_LENGTHS), test: inRange({ ...LENGTHS, ...CUR_LENGTHS }, v => v.duration) },
+    { key: "era", any: "Any year", opts: pairs(ERAS), test: inRange(ERAS, v => parseInt(v.year, 10)) },
+    { key: "kind", any: "Any kind", opts: pairs(KINDS), test: (v, k) => v.kind === k },
+    { key: "theme", any: "Any theme", groups: (S.site.areas || []).map(a => [a.name, [["a:" + a.slug, "All of: " + a.name], ...a.topics.map(t => [t.slug, t.name])]]),
+      test: (v, k) => k.startsWith("a:") ? (v.topics || []).some(t => areaOf.get(t) === k.slice(2)) : (v.topics || []).includes(k) },
+    { key: "reg", any: "Any mood", opts: pairs(MOODS, "any"), test: (v, k) => v.register === k },
+    { key: "mode", any: "Any focus", opts: pairs(MODES), test: (v, k) => v.medium_mode === k },
+    { key: "region", any: "Anywhere", opts: pairs(REGIONS), test: (v, k) => v.region === k },
+    { key: "lang", any: "Any language", opts: pairs(LANGS), test: langMatch },
+    { key: "who", any: "Any maker", opts: [["women", "Made or led by women"]], test: (v, k) => k !== "women" || !!v.women },
+    { key: "views", any: "Any view count", opts: pairs(VIEW_CAPS), test: (v, k) => !VIEW_CAPS[k] || (v.views != null && v.views < VIEW_CAPS[k][1]) },
+    { key: "plat", any: "All hosts", opts: pairs(PLATFORMS, "any"), test: (v, k) => platformOf(v) === k },
+    { key: "seen", any: "Watched or not", opts: [["no", "Not watched yet"], ["yes", "Watched"]], test: (v, k) => seen.has(v.id) === (k === "yes") },
+    ...(batches.length > 1 ? [{ key: "batch", any: "All batches", opts: batches.map(b => [b, b]), test: (v, k) => v.batch === k }] : []),
+  ];
+}
+function matchFacets(v, q, facets, skipKey) {
+  for (const f of facets) {
+    const val = q[f.key];
+    if (!val || val === "any" || f.key === skipKey) continue;
+    if (!f.test(v, val)) return false;
+  }
+  return true;
+}
+const hasFacets = q => FACET_KEYS.some(k => q[k] && q[k] !== "any");
+// One <select> per facet. Each option shows how many videos it would leave, given the other active filters.
+function facetControls(q, list) {
+  const facets = curatedFacets();
+  const base = (list || S.site.videos || []).filter(v => q.showHidden || !isHidden(v));
+  const selects = facets.map(f => {
+    const pool = base.filter(v => matchFacets(v, q, facets, f.key));
+    const cur = q[f.key] || "any";
+    const option = ([k, label]) => {
+      const n = pool.filter(v => f.test(v, k)).length;
+      return `<option value="${esc(k)}"${k === cur ? " selected" : ""}${n || k === cur ? "" : " disabled"}>${esc(label)} (${n})</option>`;
+    };
+    const body = f.groups ? f.groups.map(([g, os]) => `<optgroup label="${esc(g)}">${os.map(option).join("")}</optgroup>`).join("") : f.opts.map(option).join("");
+    return `<select data-q="${f.key}" aria-label="${esc(f.any)}"${cur !== "any" ? ' class="on"' : ""}><option value="any">${esc(f.any)}</option>${body}</select>`;
+  }).join("");
+  if (!hasFacets(q)) return selects;
+  const { parts, q: hq } = parseHash();
+  const keep = Object.fromEntries(Object.entries(hq).filter(([k]) => !FACET_KEYS.includes(k)));
+  const left = base.filter(v => matchFacets(v, q, facets)).length;
+  return `${selects}<a class="clear-filters" href="#/${parts.map(encodeURIComponent).join("/")}?${new URLSearchParams(keep)}">Clear filters (${left} left)</a>`;
+}
+
+function sortControls(q, list) {
   const opt = (obj, cur) => Object.entries(obj).filter(([k]) => k !== "none" || cur === "none").map(([k, v]) => `<option value="${esc(k)}"${k === cur ? " selected" : ""}>${esc(Array.isArray(v) ? v[0] : v)}</option>`).join("");
   if (S.site?.mode === "curated") {
     const sortMap = q.sort === "none" ? { none: SORTS.none, ...CURATED_SORTS } : CURATED_SORTS;
-    const batches = [...new Set((S.site.videos || []).map(v => v.batch).filter(Boolean))];
-    const batchObj = { any: "All batches", ...Object.fromEntries(batches.map(b => [b, b])) };
     return `<div class="controls">
       <select data-q="sort" aria-label="Sort">${opt(sortMap, q.sort || "score")}</select>
-      <select data-q="plat" aria-label="Platform">${opt(PLATFORMS, q.plat || "any")}</select>
-      <select data-q="reg" aria-label="Mood">${opt(MOODS, q.reg || "any")}</select>
-      ${batches.length > 1 ? `<select data-q="batch" aria-label="Batch">${opt(batchObj, q.batch || "any")}</select>` : ""}
-      <select data-q="len" aria-label="Length">${opt(LENGTHS, q.len || "any")}</select>
+      ${facetControls(q, list)}
     </div>`;
   }
   return `<div class="controls">
@@ -487,16 +555,16 @@ function sortControls(q) {
 }
 function applyControls(list, q) {
   const win = WINDOWS[q.when || "any"] || WINDOWS.any;
+  const curated = S.site?.mode === "curated";
+  const facets = curated ? curatedFacets() : null;
   const len = LENGTHS[q.len || "any"] || LENGTHS.any;
   let out = list.filter(v => {
     if (win[1] !== Infinity && !(v.last_rec && monthsAgo(v.last_rec) <= win[1])) return false;
+    if (curated) return matchFacets(v, q, facets);
     if (len[1] > 0 || len[2] !== Infinity) { if (v.duration == null) return false; if (v.duration < len[1] || v.duration >= len[2]) return false; }
-    if (q.plat && q.plat !== "any" && platformOf(v) !== q.plat) return false;
-    if (q.reg && q.reg !== "any" && v.register !== q.reg) return false;
-    if (q.batch && q.batch !== "any" && v.batch !== q.batch) return false;
     return true;
   });
-  if (settings.hideWatched) { const w = watched(); out = out.filter(v => !w.has(v.id)); }
+  if (settings.hideWatched && q.seen !== "yes") { const w = watched(); out = out.filter(v => !w.has(v.id)); }
   if (!q.showHidden) out = out.filter(v => !isHidden(v));
   const sortFn = (SORTS[q.sort] || CURATED_SORTS[q.sort] || SORTS.score)[1];
   return out.sort(sortFn);
@@ -786,7 +854,7 @@ function viewHome(q) {
 
 function viewList(title, list, q, { sub = "", emptyMsg = "Nothing here yet." } = {}) {
   const shown = applyControls(list, q);
-  return `${placeholderBanner()}<div class="page-head"><h1>${esc(title)}</h1>${sortControls(q)}${sub ? `<div class="sub">${sub}</div>` : ""}</div>
+  return `${placeholderBanner()}<div class="page-head"><h1>${esc(title)}</h1>${sortControls(q, list)}${sub ? `<div class="sub">${sub}</div>` : ""}</div>
     ${shown.length ? grid(shown) : `<div class="empty">${esc(emptyMsg)}</div>`}`;
 }
 
@@ -1127,9 +1195,9 @@ async function viewSearch(q) {
     sem.forEach((r, i) => fused.set(r.id, (fused.get(r.id) || 0) + 1 / (20 + i)));
     ranked = [...fused.entries()].sort((a, b) => b[1] - a[1]).map(([id]) => S.byId.get(id)).filter(Boolean);
   }
-  const shown = (q.sort && q.sort !== "score") || q.when || q.len || q.plat || q.reg || q.batch ? applyControls(ranked, q) : ranked.filter(v => !isHidden(v) && !(settings.hideWatched && watched().has(v.id)));
+  const shown = (q.sort && q.sort !== "score") || q.when || hasFacets(q) ? applyControls(ranked, q) : ranked.filter(v => !isHidden(v) && !(settings.hideWatched && watched().has(v.id)));
   const how = sem ? "keyword + semantic" : "keyword";
-  return `<div class="page-head"><h1>“${esc(query)}”</h1>${sortControls({ sort: "score", ...q })}<div class="sub">${plural(shown.length, "result")} (${how} search)</div></div>${grid(shown)}`;
+  return `<div class="page-head"><h1>“${esc(query)}”</h1>${sortControls({ sort: "score", ...q }, ranked)}<div class="sub">${plural(shown.length, "result")} (${how} search)</div></div>${grid(shown)}`;
 }
 
 function viewSettings() {
